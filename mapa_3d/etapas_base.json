@@ -1,0 +1,6 @@
+{
+  "_nota": "Etapa mínima de cada oficina por el avance previo al repositorio. La etapa real es el mayor entre esta base y lo que dicen las reglas según los tickets en canon.",
+  "base": { "01": 2, "02": 2, "03": 2, "04": 3, "05": 2, "06": 2, "07": 2, "08": 3, "09": 1, "10": 2, "11": 1 },
+  "reglas": { "_nota": "Tickets en canon necesarios para llegar a cada etapa", "2": 1, "3": 4, "4": 10 },
+  "dias_estancado": 7
+}

@@ -1,0 +1,8 @@
+{
+  "name": "mapa-3d-estudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mapa 3D del estudio conectado al repositorio (solo lectura)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
