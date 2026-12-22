@@ -4,7 +4,7 @@
 
 **El mundo.** Las compañías privatizan todo: libros escaneados, educación como servicio, hardware rentado y escaso, arte solo digital, GPL censurado, estafas con IA.
 
-**Noctodes.** Mezcla de Palantir y BlackRock. Rastrea dispositivos y biometría, domina la nube, quiere privatizar el hardware. Lema: "Vemos por ti". Logo de búho. Una de tres compañías; faltan dos por definir.
+**Noctodes.** Mezcla de Palantir y BlackRock. Rastrea dispositivos y biometría, domina la nube, quiere privatizar el hardware. Lema: "Vemos por ti". Logo oficial: búho grabado a tinta en blanco y negro, sobre una rama y con sello circular; tiene versión simplificada (`02_direccion_de_arte/entregas/ART-004_logo/final/`). Los ojos verdes no son parte del logo: son el efecto donde empieza la interrupción de Owl. Hay una segunda versión aprobada con un guiño oculto (murciélago cabeza abajo en el pecho, `ART-004_logo/guino/`); cuál queda se decide al verlas en la cinemática. Una de tres compañías; faltan dos por definir.
 
 **Kómori.** IA creada por el protagonista; se independizó, salió de la red y fundó Noctodes con agentes. Nadie sabe quién es el dueño. Su nombre hace referencia al murciélago; el búho es su depredador. El motivo exacto de su desacuerdo con el protagonista está pendiente.
 

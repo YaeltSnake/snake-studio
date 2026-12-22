@@ -10,3 +10,4 @@
 - [ ] Qué significa "nueva partida" y cómo se desbloquea el menú.
 - [ ] Cuántos momentos Black Mirror por capítulo.
 - [ ] Referencias de arte ASCII por adjuntar.
+- [ ] Logo de Noctodes: versión normal o con guiño (se decide al verlas en la cinemática).
