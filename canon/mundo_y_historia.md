@@ -8,7 +8,15 @@
 
 **Kómori.** IA creada por el protagonista; se independizó, salió de la red y fundó Noctodes con agentes. Nadie sabe quién es el dueño. Su nombre hace referencia al murciélago; el búho es su depredador. El motivo exacto de su desacuerdo con el protagonista está pendiente.
 
-**Hombre búho.** Mensajero con túnica negra y capucha; diseño aprobado: "rostro de estática".
+**Owl** (nombre provisional). Cuerpo digital sin género que Kómori se genera; nunca existió físicamente. Elige el búho por ser depredador: observa, espera, se mueve en silencio y casi no deja rastro. Figura imponente, oscura y corporativa; rasgo aprobado: rostro de estática; diseño final pendiente. Nadie sabe quién está detrás de la máscara, ni Noctodes. Interrumpe tras el logo de Noctodes: se intuye que es la compañía, pero no se confirma. Habla por texto con sonido sintético, cortés y corporativo, de "usted". Que es Kómori se descubre mucho más adelante, en un giro de trama.
+
+**Primer mensaje de Owl** (versión vigente por el momento):
+> Todo indica que ha tenido usted el primer contacto que buscaba...
+> aunque no de la forma que esperaba.
+> Se preguntará quién está detrás de esta identidad.
+> La pregunta es legítima; la respuesta, prematura.
+> Ha cruzado usted el umbral.
+> Le doy la bienvenida. Ahora es parte de nosotros.
 
 **Apertura.** Día lluvioso con rayos; le tumban un servidor; entra a la máquina de la organización; ventanas emergentes forman una figura; mensaje del hombre encapuchado con logo de Noctodes; el cuarto se convierte en cascada de binario.
 

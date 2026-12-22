@@ -3,7 +3,7 @@
 - [ ] Nombre único de la IA: Kómori.
 - [ ] Las otras 2 compañías y qué controla cada una.
 - [ ] Qué capa estética va en cada tramo del juego.
-- [ ] Confirmar si el hombre de túnica es el mismo hombre búho ya diseñado.
+- [x] El hombre de túnica y el hombre búho son el mismo: Owl (NAR-001, 2026-12-22).
 - [ ] Cómo funciona el prompt injection como mecánica.
 - [ ] Lista corta de herramientas reales para el primer nivel con infiltración.
 - [ ] Desacuerdo entre el protagonista y Kómori, y por qué ella privatiza.
