@@ -11,3 +11,4 @@
 - [ ] Cuántos momentos Black Mirror por capítulo.
 - [ ] Referencias de arte ASCII por adjuntar.
 - [ ] Logo de Noctodes: versión normal o con guiño (se decide al verlas en la cinemática).
+- [ ] Capucha y túnica de Owl (la máscara ya es canon, CON-001).

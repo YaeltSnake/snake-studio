@@ -10,7 +10,7 @@ Este repositorio es un estudio de desarrollo dividido por departamentos. Joshua 
 - Detalle completo en `canon/`.
 
 ## Estado actual
-- Trabajando en: nivel 0 (cuarto del protagonista) y cinemática de apertura.
+- Trabajando en: Owl (CON-001, la máscara ya es canon y falta la capucha). Después, el prólogo: cinemática de apertura y nivel 0.
 - Actualiza esta sección cuando cambie el foco.
 
 ## Departamentos
