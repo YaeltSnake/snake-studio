@@ -1,0 +1,25 @@
+{
+  "nota": "Cámara de entrada fija (decisión 1: manda la imagen final). Píxeles leídos a mano en 03-entrada-final.jpg.",
+  "ancho": 768, "alto": 440,
+  "camara": { "x": -0.355, "y": -2.107, "z": 1.6, "rumbo": -10.665, "incl": -5.009, "fov": 60.084 },
+  "puntos": [
+    { "nombre": "torre_pc (base, centro)",      "px": [312, 350], "plano": { "z": 0 } },
+    { "nombre": "bote_basura (base, centro)",   "px": [341, 340], "plano": { "z": 0 } },
+    { "nombre": "caja_radio (tapa, centro)",    "px": [315, 362], "plano": { "z": 0.40 } },
+    { "nombre": "cama (esquina noreste, tapa)", "px": [283, 368], "plano": { "z": 0.45 } },
+    { "nombre": "silla_root (base, centro)",    "px": [588, 395], "plano": { "z": 0 } },
+    { "nombre": "rack (base, frente izq)",      "px": [655, 383], "plano": { "z": 0 } },
+    { "nombre": "rack (base, frente der)",      "px": [745, 385], "plano": { "z": 0 } },
+    { "nombre": "rack (arriba, frente izq)",    "px": [655, 232], "plano": { "x": 0.0 } },
+    { "nombre": "poster_calavera izq (arriba)", "px": [615, 140], "plano": { "y": 2.4 } },
+    { "nombre": "poster_calavera der (abajo)",  "px": [715, 242], "plano": { "y": 2.4 } },
+    { "nombre": "tapete (esquina noroeste)",    "px": [368, 368], "plano": { "z": 0 } },
+    { "nombre": "teclado_suelo (centro)",       "px": [410, 383], "plano": { "z": 0 } },
+    { "nombre": "pcb_1 (centro)",               "px": [433, 372], "plano": { "z": 0 } },
+    { "nombre": "pcb_abajo (centro)",           "px": [340, 432], "plano": { "z": 0 } },
+    { "nombre": "pcb_der (centro)",             "px": [690, 410], "plano": { "z": 0 } },
+    { "nombre": "escritorio (frente izq)",      "px": [352, 274], "plano": { "z": 0.75 } },
+    { "nombre": "ouroboros izq (arriba)",       "px": [320, 160], "plano": { "y": 2.4 } },
+    { "nombre": "ouroboros der (abajo)",        "px": [380, 245], "plano": { "y": 2.4 } }
+  ]
+}

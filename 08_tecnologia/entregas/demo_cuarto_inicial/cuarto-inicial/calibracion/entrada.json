@@ -1,0 +1,164 @@
+{
+  "referencia": "referencias/03-entrada-final.jpg",
+  "ancho": 768,
+  "alto": 440,
+  "nota": "Píxeles leídos a mano con rejilla. x de ventana, póster y escritorio: mini-planta. Alturas: incógnitas.",
+  "inicio": {
+    "x": 0.6,
+    "y": -2.1,
+    "z": 1.6,
+    "rumbo": -10,
+    "incl": -5,
+    "fov": 60,
+    "ventana_arriba": 2.3,
+    "poster_arriba": 2.1,
+    "poster_abajo": 1.2,
+    "escritorio": 0.75,
+    "mural_fin": 2.1,
+    "mural_arriba": 2.4,
+    "mural_abajo": 0.6,
+    "ventana_izq": -0.98,
+    "ventana_der": 0.94,
+    "escritorio_izq": -1.21
+  },
+  "previo": {
+    "escritorio": [
+      0.75,
+      0.03
+    ],
+    "y": [
+      -2.1,
+      0.05
+    ],
+    "z": [
+      1.6,
+      0.03
+    ],
+    "x": [
+      0,
+      1.0
+    ]
+  },
+  "puntos": [
+    {
+      "nombre": "ventana arriba izq",
+      "en": [
+        "ventana_izq",
+        2.4,
+        "ventana_arriba"
+      ],
+      "px": [
+        408,
+        141
+      ]
+    },
+    {
+      "nombre": "ventana arriba der",
+      "en": [
+        "ventana_der",
+        2.4,
+        "ventana_arriba"
+      ],
+      "px": [
+        572,
+        140
+      ]
+    },
+    {
+      "nombre": "ouroboros arriba izq",
+      "en": [
+        -2.06,
+        2.4,
+        "poster_arriba"
+      ],
+      "px": [
+        320,
+        160
+      ]
+    },
+    {
+      "nombre": "ouroboros arriba der",
+      "en": [
+        -1.24,
+        2.4,
+        "poster_arriba"
+      ],
+      "px": [
+        380,
+        160
+      ]
+    },
+    {
+      "nombre": "ouroboros abajo izq",
+      "en": [
+        -2.06,
+        2.4,
+        "poster_abajo"
+      ],
+      "px": [
+        320,
+        245
+      ]
+    },
+    {
+      "nombre": "ouroboros abajo der",
+      "en": [
+        -1.24,
+        2.4,
+        "poster_abajo"
+      ],
+      "px": [
+        380,
+        245
+      ]
+    },
+    {
+      "nombre": "escritorio frente izq",
+      "en": [
+        "escritorio_izq",
+        1.43,
+        "escritorio"
+      ],
+      "px": [
+        352,
+        274
+      ]
+    },
+    {
+      "nombre": "esquina noroeste",
+      "en": [
+        -2.4,
+        2.4,
+        1.5
+      ],
+      "px": [
+        286,
+        null
+      ]
+    },
+    {
+      "nombre": "mural fin arriba",
+      "en": [
+        -2.4,
+        "mural_fin",
+        "mural_arriba"
+      ],
+      "px": [
+        280,
+        150
+      ]
+    },
+    {
+      "nombre": "mural fin abajo",
+      "en": [
+        -2.4,
+        "mural_fin",
+        "mural_abajo"
+      ],
+      "px": [
+        280,
+        297
+      ]
+    }
+  ]
+}

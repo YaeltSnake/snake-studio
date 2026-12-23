@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ciudad · capas</title>
+<style>
+  body { margin: 0; background: #0d0b14; color: #d8d4ee; font: 14px/1.5 Consolas, monospace; padding: 28px; }
+  h1 { margin: 0 0 4px; font: 600 26px/1.2 system-ui, sans-serif; color: #fff; }
+  p { margin: 0 0 20px; color: #9c96bb; }
+  h2 { margin: 22px 0 6px; font: 600 16px system-ui, sans-serif; color: #fff; }
+  canvas { width: 100%; display: block; border: 1px solid #2c2840; background: repeating-conic-gradient(#1a1824 0 25%, #121019 0 50%) 0 0 / 24px 24px; }
+</style>
+</head>
+<body>
+<h1>Ciudad de noche · capas PNG</h1>
+<p>De la más lejana a la más cercana. El cuadriculado es lo transparente: ahí se ve la capa de atrás.</p>
+<div id="capas"></div>
+<script type="module">
+import { pintarCapas } from './js/ciudad.js';
+const capas = pintarCapas(), caja = document.getElementById('capas');
+window.capas = [];
+for (const { capa, lienzo } of capas) {
+  const h = document.createElement('h2');
+  h.textContent = `${capa.nombre} · a ${capa.d} m de la ventana · ${capa.ancho} m de ancho · ${lienzo.width}×${lienzo.height} px`;
+  caja.append(h, lienzo);
+  window.capas.push({ archivo: `${capa.nombre}.png`, datos: lienzo.toDataURL('image/png').split(',')[1] });
+}
+window.listo = true;
+</script>
+</body>
+</html>

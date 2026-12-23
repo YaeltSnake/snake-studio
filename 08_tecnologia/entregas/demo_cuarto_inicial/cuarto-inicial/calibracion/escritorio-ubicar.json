@@ -1,0 +1,23 @@
+{
+  "nota": "Cámara del escritorio fija (calibracion/escritorio.json). Píxeles leídos a mano en 04-escritorio-final.jpg. Plano z = 0.75: la tapa del escritorio.",
+  "ancho": 768, "alto": 440,
+  "camara": { "x": -0.291, "y": 0.880, "z": 1.155, "rumbo": 6.188, "incl": -5.907, "fov": 65.240 },
+  "puntos": [
+    { "nombre": "crt_verde (frente abajo, centro)",   "px": [100, 322], "plano": { "z": 0.75 } },
+    { "nombre": "crt_verde (frente abajo, izq)",      "px": [28, 318],  "plano": { "z": 0.75 } },
+    { "nombre": "crt_verde (frente abajo, der)",      "px": [172, 328], "plano": { "z": 0.75 } },
+    { "nombre": "crt_ambar (frente abajo, centro)",   "px": [160, 162], "plano": { "z": 1.15 } },
+    { "nombre": "laptop (base, frente centro)",       "px": [380, 397], "plano": { "z": 0.75 } },
+    { "nombre": "laptop (bisagra, centro)",           "px": [378, 305], "plano": { "z": 0.77 } },
+    { "nombre": "monitor_vertical (pie)",             "px": [585, 288], "plano": { "z": 0.75 } },
+    { "nombre": "consola_rf (centro)",                "px": [600, 365], "plano": { "z": 0.78 } },
+    { "nombre": "lampara_escritorio (base)",          "px": [720, 305], "plano": { "z": 0.75 } },
+    { "nombre": "vaso_ramen (base)",                  "px": [190, 375], "plano": { "z": 0.75 } },
+    { "nombre": "taza (base)",                        "px": [245, 350], "plano": { "z": 0.75 } },
+    { "nombre": "lata_1 azul (base)",                 "px": [30, 312],  "plano": { "z": 0.75 } },
+    { "nombre": "lata_2 amarilla (base)",             "px": [678, 290], "plano": { "z": 0.75 } },
+    { "nombre": "frasco rosa (base)",                 "px": [287, 290], "plano": { "z": 0.75 } },
+    { "nombre": "pcb_escritorio_1 (centro)",          "px": [155, 385], "plano": { "z": 0.755 } },
+    { "nombre": "pcb_escritorio_2 (centro)",          "px": [745, 350], "plano": { "z": 0.755 } }
+  ]
+}

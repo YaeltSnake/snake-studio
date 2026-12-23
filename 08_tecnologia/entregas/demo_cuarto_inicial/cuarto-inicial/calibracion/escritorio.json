@@ -1,0 +1,128 @@
+{
+  "referencia": "referencias/04-escritorio-final.jpg",
+  "ancho": 768,
+  "alto": 440,
+  "nota": "Píxeles leídos a mano con rejilla. Medidas de la ventana, pósteres y escritorio: las ya calibradas desde la entrada. Solo líneas: x de orillas verticales, y de orillas horizontales. La persiana termina a z = 1.0 (medido desde la entrada: 0.99 y 1.01).",
+  "inicio": {
+    "x": 0,
+    "y": 0.9,
+    "z": 1.2,
+    "rumbo": 0,
+    "incl": -20,
+    "fov": 50,
+    "escritorio_fondo": 2.21,
+    "ventana_abajo": 1.0
+  },
+  "previo": {
+    "y": [
+      0.9,
+      0.3
+    ],
+    "z": [
+      1.2,
+      0.1
+    ],
+    "escritorio_fondo": [
+      2.21,
+      0.1
+    ]
+  },
+  "puntos": [
+    {
+      "nombre": "ventana orilla izq",
+      "en": [
+        -0.92,
+        2.4,
+        1.6
+      ],
+      "px": [
+        195,
+        null
+      ]
+    },
+    {
+      "nombre": "ventana orilla der",
+      "en": [
+        0.88,
+        2.4,
+        1.6
+      ],
+      "px": [
+        595,
+        null
+      ]
+    },
+    {
+      "nombre": "ouroboros orilla der",
+      "en": [
+        -1.25,
+        2.4,
+        1.5
+      ],
+      "px": [
+        98,
+        null
+      ]
+    },
+    {
+      "nombre": "calavera orilla izq",
+      "en": [
+        1.31,
+        2.4,
+        1.6
+      ],
+      "px": [
+        690,
+        null
+      ]
+    },
+    {
+      "nombre": "escritorio orilla fondo",
+      "en": [
+        -0.1,
+        "escritorio_fondo",
+        0.75
+      ],
+      "px": [
+        null,
+        285
+      ]
+    },
+    {
+      "nombre": "escritorio orilla frente",
+      "en": [
+        -0.1,
+        1.43,
+        0.75
+      ],
+      "px": [
+        null,
+        415
+      ]
+    },
+    {
+      "nombre": "persiana abajo izq",
+      "en": [
+        -0.92,
+        2.4,
+        "ventana_abajo"
+      ],
+      "px": [
+        195,
+        175
+      ]
+    },
+    {
+      "nombre": "persiana abajo der",
+      "en": [
+        0.88,
+        2.4,
+        "ventana_abajo"
+      ],
+      "px": [
+        595,
+        175
+      ]
+    }
+  ]
+}

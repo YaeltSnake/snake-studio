@@ -64,3 +64,4 @@ Registro único. Una fila por idea y departamento. Estados: nueva · sin trabaja
 | I-0035 | Nivel de simetría bidireccional, homenaje ligero a "Fearful Symmetry" de Watchmen; en él se vuelven fuertes las sospechas sobre quién es Owl | 2026-12-22_owl_y_simetria.md | Narrativa y escritura | NAR-020 | NAR-001, NAR-002 | normal | sin trabajar | 2026-12-22 |
 | I-0035 | Nivel de simetría bidireccional, homenaje ligero a "Fearful Symmetry" de Watchmen; en él se vuelven fuertes las sospechas sobre quién es Owl | 2026-12-22_owl_y_simetria.md | Diseño de niveles | NIV-005 | NAR-020 | normal | sin trabajar | 2026-12-22 |
 | I-0036 | Rehacer el logo de Noctodes de la cinemática como logo oficial | 2026-12-22_owl_y_simetria.md | Dirección de arte | ART-004 | NAR-001 | normal | canon | 2026-12-22 |
+| I-0037 | Evaluar la demo del cuarto inicial contra la arquitectura y las pruebas del motor | demo local (sin junta) | Tecnología | TEC-006 |  | normal | sin trabajar | 2026-12-23 |

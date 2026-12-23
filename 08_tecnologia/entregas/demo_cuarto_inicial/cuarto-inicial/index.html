@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuarto inicial · boceto</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 13px/1.45 Consolas, monospace; color: #cfd3ff; }
+  #vista { position: absolute; }
+  #vista canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #calco { pointer-events: none; }
+  #hud { position: absolute; left: 8px; top: 8px; background: #000b; padding: 6px 8px; white-space: pre; pointer-events: none; }
+  #leyenda { position: absolute; left: 8px; bottom: 8px; background: #000b; padding: 6px 8px; white-space: pre; display: none; }
+  #planta { position: absolute; right: 8px; bottom: 8px; border: 1px solid #334; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div id="vista"><canvas id="escena"></canvas><canvas id="calco"></canvas></div>
+<div id="hud"></div>
+<div id="leyenda"></div>
+<canvas id="planta" width="220" height="220"></canvas>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
