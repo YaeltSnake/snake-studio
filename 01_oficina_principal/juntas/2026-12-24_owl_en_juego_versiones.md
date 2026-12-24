@@ -1,0 +1,1 @@
+la demo ya tiene tambien una version de como se veria owl in game y me gusta mucho esa version solo hace falta pulirla con los artes conceptuales que tenemos, igual para poder ocupar un modelo en la cinematica y jugar con las versiones, en pixeles, boxeles, plana recuerdame hacer eesto y pasalo al departamento correspondiente

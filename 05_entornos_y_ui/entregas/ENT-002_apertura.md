@@ -13,14 +13,14 @@ Página local sin internet ni sonido: `ENT-002_apertura/apertura.html` (doble cl
 | 4,1 - 19,6 | Sistema del jugador. Aviso de servidor caído; ping, nmap, curl, ssh; termina como root en `umbral` |
 | 19,6 - 24,4 | Primer error, ajeno a este sistema. El jugador busca Wine con `pgrep -a wine`: no hay |
 | 24,4 - 34,85 | Vuelven los errores, el cursor deja de responder, aparece una barra de tareas que no existía; búho de 0,9 s |
-| 34,85 - 45,45 | Pantalla apagada: la silueta del jugador, la puerta de su cuarto detrás y unos ojos (40,65 - 43,55) que parpadean una vez |
+| 34,85 - 45,45 | Pantalla apagada: la silueta del jugador, la puerta de su cuarto detrás y el contorno de las cuencas de Owl (40,65 - 43,55) |
 | 45,45 - 53,45 | Noctodes; ojos verdes en 50,15; la señal se rompe desde 51,35 |
 | 53,45 - 56,45 | Estática |
 
 - Sistema: Arch Linux con i3 y un contenedor de Kali (distrobox, así se combinan de verdad). Se ven fastfetch, tcpdump, nmap, curl, ssh, ZAP, Wireshark y KeePassXC.
 - Contraste: el sistema es nítido y oscuro; las ventanas de error son claras y pixeladas.
 - Modo jugar: cualquier tecla escribe la orden y Enter la ejecuta (el modo automático de JUE-004). Modo ver: corre sola. Escape pausa; las flechas mueven el tiempo.
-- Reflejo: una imagen borrosa y tenue del cuarto con una sombra plana encima, sin rasgos. El polvo y las huellas están fijos en el vidrio. En modo jugar la sombra sigue al ratón. Para el motor bastan una textura y un sprite, con los ojos aparte.
+- Reflejo (prueba 11): espejo negro. El personaje encapuchado en volumen (`fuente/personaje.js`), sin rostro, iluminado por las luces del cuarto y con giros leves de cabeza, sumado al negro. Detrás, solo el contorno de las cuencas de Owl (trazo de la máscara canon) en blanco, quieto, con resplandor y un destello leve. Para el motor: cámara a textura con tinte (sin probar). `capturas.png` muestra un reflejo anterior.
 - Beta de la misión: objetivo en pantalla que se actualiza con cada paso y se corrompe cuando el jugador pierde el control.
 - `ENT-002_apertura/capturas.png`: hoja de momentos.
 - `ENT-002_apertura/fuente/`: `guion.js` (tiempos al inicio), `so.js` (sistema y órdenes), `cuarto.mjs` (filma la demo sin modificarla) y `armar.js` (genera la página).

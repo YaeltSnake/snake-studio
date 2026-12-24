@@ -5,6 +5,7 @@ import { construir, imagenesPendientes } from '/escena/construir.js';
 import { ponerLuces } from '/js/luces.js';
 import { CAMARAS, direccion } from '/js/camaras.js';
 import { v } from '/js/unidades.js';
+import { voxeles, PERSONA } from '/ent/personaje.js';
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
 window.SIN_MURAL=!(await fetch('/referencias/08-mural-ojo-alado.jpg')).ok;const e=new THREE.Scene();e.background=new THREE.Color(0);const cu=construir('realista',{});e.add(cu);const lu=ponerLuces(e,'realista');
 const pide=new Promise(ok=>{const f=()=>imagenesPendientes>(window.SIN_MURAL?1:0)?setTimeout(f,50):ok();f();});
@@ -26,5 +27,20 @@ const OJO=.5,ce=new THREE.PerspectiveCamera(2*Math.atan(ALTO/2/OJO)*180/Math.PI,
 const voltea=(w,hh,cal)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');x.translate(w,0);x.scale(-1,1);x.drawImage(r.domElement,0,0,w,hh);return c.toDataURL('image/webp',cal);};
 // el cuarto a espaldas del jugador, sin la luz de la laptop y con la vista ya acostumbrada a lo oscuro
 window.fondo=(exp=8)=>{const a=luzLap.intensity;luzLap.intensity=0;lu.children.forEach(l=>{if(l.isHemisphereLight){l.userData.i=l.intensity;l.intensity*=3;}});r.toneMappingExposure=exp;r.setSize(1920,1080,false);r.render(e,ce);const s=voltea(960,540,.97);r.toneMappingExposure=1;luzLap.intensity=a;lu.children.forEach(l=>{if(l.isHemisphereLight)l.intensity=l.userData.i;});return s;};
+// ---- el jugador: el personaje en volumen, sentado donde están sus ojos e iluminado por las luces del cuarto. Solo lo ve la cámara espejo ----
+const cuerpo=voxeles({...PERSONA,cordones:false,busto:true},.0045,1.12),CUELLO=1.44;
+const base=cuerpo.children.map(m=>({m,pos:m.instanceMatrix.array.slice()}));
+// giro de cabeza: el gorro gira completo, los hombros casi nada y el cuello reparte
+const M4=new THREE.Matrix4(),EJE=new THREE.Vector3(0,1,0),V3=new THREE.Vector3();
+function girar(cab,ladeo){for(const{m,pos}of base){for(let i=0;i<m.count;i++){const x=pos[i*16+12],y=pos[i*16+13],z=pos[i*16+14],u=Math.max(0,Math.min(1,(y-1.36)/.14)),s=u*u*(3-2*u),g=cab*(.12+.88*s);
+  M4.makeRotationZ(ladeo*s);M4.premultiply(new THREE.Matrix4().makeRotationAxis(EJE,g));V3.set(x,y-CUELLO,z+.02).applyMatrix4(M4);M4.setPosition(V3.x,V3.y+CUELLO,V3.z-.02);M4.toArray(m.instanceMatrix.array,i*16);}m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();}}
+// de pie en el mundo, viendo hacia la pantalla y un poco inclinado hacia ella; los ojos caen en el punto del jugador
+const silla=new THREE.Group();silla.add(cuerpo);cuerpo.position.set(0,-1.60,0);silla.visible=false;e.add(silla);
+const LEJOS=1.0,BAJA=-.045; // [SUPUESTO] recargado en la silla, a un metro: así entran los hombros
+silla.position.copy(cen).addScaledVector(nor,LEJOS);silla.position.y-=BAJA;
+silla.rotation.order='YXZ';silla.rotation.y=Math.atan2(-nor.x,-nor.z)+.30;silla.position.x+=.035; // sentado un poco de lado: nadie se sienta perfectamente de frente
+silla.rotation.x=.10;
+const conLuz=(exp,f)=>{const a=luzLap.intensity;luzLap.intensity=0;lu.children.forEach(l=>{if(l.isHemisphereLight){l.userData.i=l.intensity;l.intensity*=3;}});r.toneMappingExposure=exp;const s=f();r.toneMappingExposure=1;luzLap.intensity=a;lu.children.forEach(l=>{if(l.isHemisphereLight)l.intensity=l.userData.i;});return s;};
+window.yo=(cab=0,ladeo=0,exp=1.0)=>conLuz(exp,()=>{girar(cab,ladeo-.03);const fondoE=e.background;e.background=null;r.setClearColor(0,0);cu.visible=false;silla.visible=true;r.setSize(1920,1080,false);r.render(e,ce);const s=voltea(960,540,.95);silla.visible=false;cu.visible=true;e.background=fondoE;return s;});
 window.LISTO=true;
 </script>

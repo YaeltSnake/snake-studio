@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>ENT-002 · Pruebas de reflejo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#cfd2d6;font:13px Consolas,"Lucida Console",monospace}
+canvas{display:block}
+#panel{position:fixed;left:12px;top:12px;padding:10px 14px;background:rgba(8,9,12,.82);border:1px solid #2a2e35;width:250px}
+#panel h1{font-size:13px;margin:0 0 8px}
+label{display:grid;grid-template-columns:18px 1fr 90px;gap:6px;align-items:center;margin:5px 0}
+input[type=range]{width:90px}
+p{margin:8px 0 0;color:#8d939b}
+#error{position:fixed;inset:40% 10% auto;text-align:center}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head><body>
+<div id="panel"><h1>Paso 1 · Cuarto de pruebas</h1><div id="luces"></div>
+<p>Clic: tomar el ratón (Esc lo suelta)<br>WASD: andar · teclas 1 a 4: luces<br>H: ocultar este panel</p></div>
+<div id="error" hidden>No cargó Three.js. Se descarga de jsdelivr: revisa la conexión.</div>
+<script>setTimeout(()=>{if(!window.LISTO)document.getElementById('error').hidden=false;},8000);</script>
+<script type="module">
+import * as THREE from 'three';
+
+// Medidas en metros. Cuarto amplio para poner varios espejos y luces.
+const LADO = 10, ALTO = 3, ESTATURA = 1.70, OJO = 1.60, RADIO = 0.30, VEL = 1.6;
+
+const render = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+render.shadowMap.enabled = true;
+render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(render.domElement);
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(65, 1, 0.05, 30);
+camara.rotation.order = 'YXZ';
+
+// Cuadrícula: línea fina cada 0.5 m y gruesa cada metro
+function cuadricula(ancho, alto) {
+  const PX = 200, c = document.createElement('canvas');
+  c.width = Math.round(ancho * PX); c.height = Math.round(alto * PX);
+  const g = c.getContext('2d');
+  g.fillStyle = '#6d6f74'; g.fillRect(0, 0, c.width, c.height);
+  for (let x = 0; x <= ancho * 2; x++) { g.fillStyle = x % 2 ? '#62646a' : '#4c4e54'; g.fillRect(x * PX / 2 - 2, 0, x % 2 ? 2 : 4, c.height); }
+  // en los muros las alturas se cuentan desde el piso
+  for (let y = 0; y <= alto * 2; y++) { g.fillStyle = y % 2 ? '#62646a' : '#4c4e54'; g.fillRect(0, c.height - y * PX / 2 - 2, c.width, y % 2 ? 2 : 4); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function cara(ancho, alto, pos, rotX, rotY) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto),
+    new THREE.MeshStandardMaterial({ map: cuadricula(ancho, alto), roughness: 0.9 }));
+  m.position.set(...pos); m.rotation.set(rotX, rotY, 0); m.receiveShadow = true;
+  escena.add(m);
+}
+const M = LADO / 2;
+cara(LADO, LADO, [0, 0, 0], -Math.PI / 2, 0);        // piso
+cara(LADO, LADO, [0, ALTO, 0], Math.PI / 2, 0);      // techo
+cara(LADO, ALTO, [0, ALTO / 2, -M], 0, 0);           // norte
+cara(LADO, ALTO, [0, ALTO / 2, M], 0, Math.PI);      // sur
+cara(LADO, ALTO, [-M, ALTO / 2, 0], 0, Math.PI / 2); // oeste
+cara(LADO, ALTO, [M, ALTO / 2, 0], 0, -Math.PI / 2); // este
+
+// Poste de referencia con la estatura del jugador
+const poste = new THREE.Mesh(new THREE.BoxGeometry(0.06, ESTATURA, 0.06),
+  new THREE.MeshStandardMaterial({ color: '#d8a030' }));
+poste.position.set(-1.2, ESTATURA / 2, -1.9); poste.castShadow = true; escena.add(poste);
+const rotulo = document.createElement('canvas'); rotulo.width = 256; rotulo.height = 80;
+const rg = rotulo.getContext('2d'); rg.fillStyle = '#f2f2f2'; rg.font = '48px Consolas,monospace'; rg.textAlign = 'center'; rg.fillText('1.70 m', 128, 56);
+const texR = new THREE.CanvasTexture(rotulo); texR.colorSpace = THREE.SRGBColorSpace;
+const letrero = new THREE.Sprite(new THREE.SpriteMaterial({ map: texR }));
+letrero.position.set(-1.2, ESTATURA + 0.15, -1.9); letrero.scale.set(0.45, 0.14, 1); escena.add(letrero);
+
+// Luces: cada una con su interruptor y su fuerza, y una marca visible de dónde está
+const LUCES = [
+  ['Ambiente', '#8890a8', 0.55, null],
+  ['Techo (blanca)', '#fff2e0', 16, [0, 2.85, 0]],
+  ['Lateral cálida', '#ffb060', 10, [4.6, 1.6, -2]],
+  ['Lateral magenta', '#ff2ad4', 8, [-4.6, 0.7, 1]],
+].map(([nombre, color, fuerza, pos], i) => {
+  let luz, marca = null;
+  if (!pos) luz = new THREE.HemisphereLight(color, '#202028', fuerza);
+  else {
+    luz = new THREE.PointLight(color, fuerza, 18, 2);
+    luz.position.set(...pos); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024); luz.shadow.bias = -0.002;
+    marca = new THREE.Mesh(new THREE.SphereGeometry(0.05), new THREE.MeshBasicMaterial({ color }));
+    marca.position.set(...pos); escena.add(marca);
+  }
+  escena.add(luz);
+  const fila = document.createElement('label');
+  fila.innerHTML = `<input type="checkbox" checked><span>${i + 1} ${nombre}</span><input type="range" min="0" max="${fuerza * 2}" step="0.05" value="${fuerza}" aria-label="Fuerza de ${nombre}">`;
+  const [ver, , barra] = fila.children;
+  const aplicar = () => { luz.visible = ver.checked; luz.intensity = +barra.value; if (marca) marca.visible = ver.checked; };
+  ver.onchange = () => { aplicar(); ver.blur(); }; barra.oninput = aplicar;
+  document.getElementById('luces').append(fila);
+  return { ver, aplicar };
+});
+
+// Primera persona
+const pos = new THREE.Vector3(0, OJO, 3.5), teclas = new Set();
+let giro = 0, alza = -0.08;
+render.domElement.onclick = () => render.domElement.requestPointerLock();
+addEventListener('mousemove', (e) => {
+  if (document.pointerLockElement !== render.domElement) return;
+  giro -= e.movementX * 0.0022;
+  alza = Math.max(-1.4, Math.min(1.4, alza - e.movementY * 0.0022));
+});
+addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  teclas.add(k);
+  if (k === 'h') { const p = document.getElementById('panel'); p.hidden = !p.hidden; }
+  const l = LUCES[+k - 1];
+  if (l) { l.ver.checked = !l.ver.checked; l.aplicar(); }
+});
+addEventListener('keyup', (e) => teclas.delete(e.key.toLowerCase()));
+addEventListener('blur', () => teclas.clear());
+
+function medir() { render.setSize(innerWidth, innerHeight); camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix(); }
+addEventListener('resize', medir); medir();
+
+let antes = performance.now();
+render.setAnimationLoop((ahora) => {
+  const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+  const f = (teclas.has('w') ? 1 : 0) - (teclas.has('s') ? 1 : 0);
+  const l = (teclas.has('d') ? 1 : 0) - (teclas.has('a') ? 1 : 0);
+  if (f || l) {
+    const n = VEL * dt / Math.hypot(f, l), tope = M - RADIO;
+    pos.x = Math.max(-tope, Math.min(tope, pos.x + (-Math.sin(giro) * f + Math.cos(giro) * l) * n));
+    pos.z = Math.max(-tope, Math.min(tope, pos.z + (-Math.cos(giro) * f - Math.sin(giro) * l) * n));
+  }
+  camara.position.copy(pos);
+  camara.rotation.set(alza, giro, 0);
+  render.render(escena, camara);
+  window.LISTO = true;
+});
+</script>
+</body></html>

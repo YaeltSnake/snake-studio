@@ -10,7 +10,8 @@ Este repositorio es un estudio de desarrollo dividido por departamentos. Joshua 
 - Detalle completo en `canon/`.
 
 ## Estado actual
-- Trabajando en: Owl (CON-001, la máscara ya es canon y falta la capucha). Después, el prólogo: cinemática de apertura y nivel 0.
+- Trabajando en: la cinemática de apertura (ENT-002) con la animación de Owl (CON-001, falta la capucha) y la primera secuencia de hackeo (JUE-018). La demo del cuarto se pule en paralelo.
+- El cuarto es el **prólogo**: lleva los gráficos más realistas y detallados. El capítulo 1 es el retro. No confundirlos.
 - Actualiza esta sección cuando cambie el foco.
 
 ## Departamentos

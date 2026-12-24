@@ -15,10 +15,10 @@ const nav=spawn(process.env.CHROME??'C:/Program Files/Google/Chrome/Application/
 let l;for(let i=0;i<50&&!l;i++){await espera(200);try{l=(await(await fetch(`http://127.0.0.1:${cdp}/json`)).json()).find(x=>x.type==='page');}catch{}}
 const ws=new WebSocket(l.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id)pend[m.id](m);else if(m.method==='Runtime.consoleAPICalled')console.log('consola',m.params.args.map(a=>a.value??a.description).join(' ').slice(0,300));else if(m.method==='Runtime.exceptionThrown')console.log('ERROR',m.params.exceptionDetails.exception?.description);};
 const cmd=(method,params={})=>new Promise(r=>{pend[++id]=r;ws.send(JSON.stringify({id,method,params}));}),ev=async x=>(await cmd('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true})).result.result.value;
-await cmd('Runtime.enable');await cmd('Page.navigate',{url:`http://127.0.0.1:${web}/ent/cuarto.html`});let ok;for(let i=0;i<48&&!ok;i++){await espera(250);ok=await ev('window.LISTO===true');}if(!ok){console.log('la demo no cargó');await cmd('Browser.close');process.exit(1);}
+await cmd('Runtime.enable');await cmd('Page.navigate',{url:`http://127.0.0.1:${web}/ent/cuarto.html`});let ok;for(let i=0;i<240&&!ok;i++){await espera(250);ok=await ev('window.LISTO===true');}if(!ok){console.log('la demo no cargó');await cmd('Browser.close');process.exit(1);}
 await mkdir(OUT,{recursive:true});const guarda=(n,u)=>writeFile(join(OUT,n+'.webp'),Buffer.from(u.split(',')[1],'base64'));
 const parte=process.argv[2]??'todo';
-if(parte!=='viaje'){await guarda('fondo',await ev('fondo()'));}
+if(parte!=='viaje'){await guarda('fondo',await ev('fondo()'));for(let i=0;i<17;i++){const u=(i-8)/8;await guarda('yo'+String(i).padStart(2,'0'),await ev(`yo(${(u*.30).toFixed(4)},${(u*.05).toFixed(4)})`));}}
 if(parte!=='reflejo'){
 const QUIETO=20,VIAJE=56,FPS=24;
 for(let i=0;i<QUIETO+VIAJE;i++){const u=Math.max(0,(i-QUIETO)/(VIAJE-1));await guarda('c'+String(i).padStart(3,'0'),await ev(`toma(${u},${(3+i/FPS).toFixed(4)})`));}

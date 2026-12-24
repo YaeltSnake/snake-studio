@@ -108,43 +108,48 @@ function escritorio(tt){const t=hora(tt),q=trabado(t);const tapa=t>T.limpia+.05;
   if(t>5.62&&t<5.75||t>3.95&&t<4.12){const a=t<5?0:22,x=E1[0]+a+90,y=E1[1]+a+78;bisel(ec,x,y,66,18,true);ec.fillStyle='#17151c';ec.font='11px '+FUENTE;ec.fillText('Aceptar',x+15,y+14);}
   if(q>=6.5)cursor(ec,q);g.imageSmoothingEnabled=false;g.drawImage(esc,0,0,1920,1080);g.imageSmoothingEnabled=true;if(q<6.5)cursor(ec,q);}
 
-// ---------- reflejo: el truco de siempre: una foto borrosa del cuarto y una sombra plana que la tapa ----------
+// ---------- reflejo: un espejo oscuro. Lo que hay en el cuarto, visto desde detrás del vidrio y sumado muy tenue al negro ----------
 const mira={x:0,y:0,tx:0,ty:0}; // mira = ratón, solo en modo jugar
-let fondoR;const preparar=(im,w,h,f)=>{const s=lienzo(w,h),c=s.getContext('2d');c.filter=f;c.drawImage(im,0,0,w,h);return s;};
-const ruidoFino=lienzo(480,270);(c=>{const d=c.createImageData(480,270);for(let i=0;i<d.data.length;i+=4){const v=azar(i*.37)*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}c.putImageData(d,0,0);})(ruidoFino.getContext('2d'));
+let fondoR;const yoR=[]; // yoR = el jugador con la cabeza girada de un lado al otro (17 tomas)
+const preparar=(im,w,h,f)=>{const s=lienzo(w,h),c=s.getContext('2d');c.filter=f;c.drawImage(im,0,0,w,h);return s;};
 // lo que está pegado al vidrio no se mueve con la cabeza: polvo, huellas y la marca de un trapo
-const sucio=lienzo(1920,1080);function ensuciar(){const c=sucio.getContext('2d');c.lineCap='round';
-  for(let k=0;k<9;k++){const x=240+azar(k+.1)*1500,y=140+azar(k+.2)*820,a=azar(k+.3)*3;c.save();c.translate(x,y);c.rotate(a);c.filter='blur(9px)';c.globalAlpha=.07+.06*azar(k+.4);c.strokeStyle='#fff';c.lineWidth=30+azar(k+.5)*46;c.beginPath();c.arc(0,170,200,-1.9,-1.9+.5+azar(k+.6)*.8);c.stroke();c.restore();}
-  for(const[x,y,a]of[[1585,770,.5],[1650,735,.62],[1530,820,.35],[330,250,-.4]]){c.save();c.translate(x,y);c.rotate(a);c.scale(.76,1);c.filter='blur(.8px)';c.strokeStyle='#fff';for(let r=4;r<36;r+=4.2){c.globalAlpha=.34*(1-r/46);c.lineWidth=1.7;c.beginPath();c.ellipse(Math.sin(r)*1.2,r*.12,r,r*1.12,0,azar(r+x),azar(r+x)+4.6+azar(r)*1.5);c.stroke();}c.restore();}
-  c.filter='none';for(let k=0;k<620;k++){c.globalAlpha=.16+.7*azar(k*1.7)**3;c.fillStyle='#fff';c.beginPath();c.arc(azar(k*3.1)*1920,azar(k*5.3)*1080,.6+azar(k*7.9)*1.2,0,7);c.fill();}
-  for(let k=0;k<7;k++){c.globalAlpha=.22;c.strokeStyle='#fff';c.lineWidth=1;const x=azar(k+9)*1900,y=azar(k+19)*1060;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+20*azar(k),y-14,x+30-50*azar(k+3),y+16*azar(k+5));c.stroke();}
-  // solo se nota donde le llega la luz del cuarto
-  c.globalAlpha=1;c.filter='brightness(1.5) saturate(.8)';c.globalCompositeOperation='source-in';c.drawImage(vidrio,0,0,1920,1080);c.filter='none';}
-// silueta neutra: solo contorno, sin rasgos ni luz propia
-const sombra=lienzo(1400,1100);(c=>{const D=[[0,60],[62,58,112,98,117,176],[118,196,118,206,117,216],[128,214,130,236,125,258],[121,276,114,284,108,280],[100,322,84,356,62,378],[60,392,62,402,68,410],[108,404,140,424,160,456],[210,488,272,506,312,548],[362,606,384,740,398,1100]];
-  let ant=[0,60];const rev=[];for(const q of D.slice(1)){rev.unshift([q,ant]);ant=q.slice(-2);}
-  c.translate(700,0);c.filter='blur(5px)';c.fillStyle='#000';c.beginPath();c.moveTo(0,60);for(const q of D.slice(1))c.bezierCurveTo(...q);c.lineTo(-392,1100);
-  for(const[q,a]of rev)c.bezierCurveTo(-q[2]*.985,q[3]+3,-q[0]*.985,q[1]+3,-a[0]*.985,a[1]+(a[0]?3:0));c.closePath();c.fill();})(sombra.getContext('2d'));
-const mirada=lienzo(360,160);(c=>{const ojo=l=>{c.save();c.translate(180+l*52,80);c.scale(l,1);
-    c.beginPath();c.moveTo(-36,2);c.bezierCurveTo(-22,-13,10,-28,38,-22);c.bezierCurveTo(38,4,20,24,-2,23);c.bezierCurveTo(-20,22,-32,14,-36,2);c.clip();
-    const q=c.createRadialGradient(0,2,1,0,2,34);q.addColorStop(0,'#5f686b');q.addColorStop(.2,'#8f999b');q.addColorStop(.42,'#d8dfdf');q.addColorStop(.75,'#79858b');q.addColorStop(1,'#171c22');c.fillStyle=q;c.fillRect(-60,-60,120,120);
-    const p=c.createLinearGradient(0,-24,0,6);p.addColorStop(0,'rgba(0,0,0,.95)');p.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=p;c.fillRect(-60,-60,120,120);c.restore();};ojo(1);ojo(-1);})(mirada.getContext('2d'));
-const ojosB=lienzo(360,160);(c=>{c.filter='blur(4.2px)';c.drawImage(mirada,0,0);c.globalCompositeOperation='lighter';c.filter='blur(16px)';c.globalAlpha=.55;c.drawImage(mirada,0,0);})(ojosB.getContext('2d'));
+const sucio=lienzo(960,540);function ensuciar(){const c=sucio.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,960,540);c.scale(.5,.5);c.lineCap='round';c.strokeStyle=c.fillStyle='#fff';
+  for(let k=0;k<9;k++){c.save();c.translate(240+azar(k+.1)*1500,140+azar(k+.2)*820);c.rotate(azar(k+.3)*3);c.filter='blur(9px)';c.globalAlpha=.07+.06*azar(k+.4);c.lineWidth=30+azar(k+.5)*46;c.beginPath();c.arc(0,170,200,-1.9,-1.4+azar(k+.6)*.8);c.stroke();c.restore();}
+  for(const[x,y,a]of[[1585,770,.5],[1650,735,.62],[1530,820,.35],[330,250,-.4]]){c.save();c.translate(x,y);c.rotate(a);c.scale(.76,1);c.filter='blur(.8px)';for(let r=4;r<36;r+=4.2){c.globalAlpha=.3*(1-r/46);c.lineWidth=1.7;c.beginPath();c.ellipse(Math.sin(r)*1.2,r*.12,r,r*1.12,0,azar(r+x),azar(r+x)+4.6+azar(r)*1.5);c.stroke();}c.restore();}
+  c.filter='none';for(let k=0;k<620;k++){c.globalAlpha=.16+.7*azar(k*1.7)**3;c.beginPath();c.arc(azar(k*3.1)*1920,azar(k*5.3)*1080,.6+azar(k*7.9)*1.2,0,7);c.fill();}}
+// ---- las cuencas de Owl: solo su contorno, en blanco y con resplandor. Trazo de la máscara canon (CON-001/mascara/mascara.js, EYE); sin máscara ni cuerpo ----
+const CUENCA=new Path2D('M250 386C298 388 346 410 380 436C373 478 342 495 308 489C272 481 253 440 250 386Z');
+// filo = el hueco menos él mismo subido un poco: grueso abajo, fino en las puntas y en el párpado, como la luz en un borde
+const FILO=(()=>{const p=new Path2D(CUENCA);p.addPath(CUENCA,new DOMMatrix([.93,0,0,.9,319*.07-1,437*.1-5]));return p;})();
+const [cuencas,resplandor]=[[[5,.5],[2.4,.95]],[[30,.9],[12,.75]]].map((capas,h)=>{const s=lienzo(480,360),c=s.getContext('2d');
+  for(const l of[1,-1])for(const[b,a]of capas){c.setTransform(l*.92,0,0,.92,240-l*400*.92,180-438*.92);c.filter=`blur(${b}px)`;c.globalAlpha=a;c.fillStyle=c.strokeStyle='#f6f8fc';c.fill(FILO,'evenodd');c.lineWidth=h?5:1.6;c.stroke(CUENCA);}
+  return s;});
 const capa=lienzo(1920,1080),k2=capa.getContext('2d');
-function reflejo(t){const ent=paso(T.reflejo,T.reflejo+3.4,t)*(1-paso(T.brilloFin+.9,T.enciende-.15,t)),susto=paso(T.brillo+1.1,T.brillo+1.5,t)*(1-paso(T.brillo+2.2,T.brilloFin+.6,t));
-  g.clearRect(0,0,1920,1080);g.fillStyle=`rgba(0,0,0,${.97-.17*ent})`;g.fillRect(0,0,1920,1080);if(!ent)return;
-  const mx=mira.x+Math.sin(t*.55)*.14,my=mira.y,res=Math.sin(t*1.45),c=k2;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,1920,1080);
-  // el fondo se corre poco y al revés; la cabeza, más: así se nota la distancia
-  const fx=-mx*16,fy=-my*8;c.globalAlpha=paso(T.reflejo+.5,T.reflejo+3.6,t);c.drawImage(fondoR,-40+fx,-22+fy,2000,1125);c.globalAlpha=1;
-  const e=paso(T.brillo,T.brillo+1.3,t)*(1-paso(T.brilloFin-.1,T.brilloFin,t)),ox=1545+fx*1.8,oy=392+fy*1.8;
-  { // detrás de los ojos el cuarto se oscurece apenas, sin forma
-    const s=paso(T.brillo-1.2,T.brillo+.6,t)*(1-paso(T.brilloFin,T.brilloFin+.8,t));if(s>0){const q=c.createRadialGradient(ox,oy+130,30,ox,oy+130,400);q.addColorStop(0,`rgba(0,0,0,${.82*s})`);q.addColorStop(.5,`rgba(0,0,0,${.5*s})`);q.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=q;c.fillRect(ox-400,oy-270,800,800);}}
-  if(e>0){const pa=t-(T.brillo+1.75),cierra=Math.max(1-Math.min(1,Math.abs(pa)/.09),paso(T.brilloFin-.12,T.brilloFin,t));c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.62*e;c.translate(ox,oy);c.scale(.56,.56*(1-.94*cierra));c.drawImage(ojosB,-180,-80);c.restore();}
-  const z=1.1+susto*.012+res*.0012;c.save();c.translate(960+mx*46-susto*10,1090+res*2.6+my*12-susto*9);c.scale(z,z);c.drawImage(sombra,-700,-850);c.restore();
-  // el vidrio devuelve poca luz, y dos veces: una por cada cara
-  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=ent*.5;g.drawImage(capa,0,0);g.globalAlpha=ent*.13;g.drawImage(capa,7,5);
-  g.globalAlpha=.1+.34*ent;g.drawImage(sucio,0,0);g.restore();
-  g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.16*ent;g.imageSmoothingEnabled=false;const n=Math.floor(t*18);g.drawImage(ruidoFino,-azar(n)*300,-azar(n+.5)*200,2240,1300);g.restore();}
+// un vidrio devuelve cerca del 4 % de la luz por cara; las dos caras, 8 %, que en valores de pantalla es cerca de 0.31
+const TOPE=.529; // brillo máximo del reflejo: el que tenía en el segundo 37.3 (elegido por Joshua)
+const VIDRIO=.38; // [SUPUESTO] un poco arriba de lo físico, para que se lea en cualquier monitor
+function reflejo(t){const ent=TOPE*paso(T.reflejo,T.reflejo+1.9,t)*(1-paso(T.brilloFin+.9,T.enciende-.15,t)),susto=paso(T.brillo+1.1,T.brillo+1.5,t)*(1-paso(T.brillo+2.2,T.brilloFin+.6,t));
+  g.fillStyle='#010102';g.fillRect(0,0,1920,1080);if(!ent)return;
+  const mx=mira.x+Math.sin(t*.55)*.14,my=mira.y,res=Math.sin(t*1.45),c=k2,fx=-mx*16,fy=-my*8;
+  c.fillStyle='#000';c.fillRect(0,0,1920,1080);c.drawImage(fondoR,-40+fx,-22+fy,2000,1125);
+  // el techo se pierde en negro sin dejar una raya
+  const alto=c.createLinearGradient(0,0,0,620);alto.addColorStop(.2,'#000');alto.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=alto;c.fillRect(0,0,1920,620);
+  // las luces del cuarto, devueltas por el vidrio; quedan detrás de ti. [SUPUESTO] el ángulo real las dejaría fuera: se arriman a la orilla
+  c.globalCompositeOperation='lighter';const luzR=(x,y,w,h,ang,col,a)=>{c.save();c.translate(x+fx*1.4,y+fy*1.4);c.rotate(ang);c.filter=`blur(${Math.max(6,h*.9)}px)`;c.globalAlpha=a;c.fillStyle=col;c.fillRect(-w/2,-h/2,w,h);c.restore();};
+  luzR(250,300,420,26,.13,'#ff4a3a',.5);   // tubo de la pared oeste, fuera de foco
+  luzR(250,310,560,130,.13,'#ff4a3a',.16);
+  luzR(960,1010,620,12,0,'#ffb060',.6);     // luz bajo la puerta
+  luzR(1780,560,26,460,-.04,'#4a5bff',.3); // azul de la ventana, de rebote
+  c.globalCompositeOperation='source-over';
+  // tú estás más cerca que la pared: al moverte, te desplazas más que ella
+  const z=1.02+res*.0025+susto*.012;c.save();c.translate(960+mx*55-susto*10,1104+my*14+res*2.5-susto*9);c.scale(z,z);
+  // la cabeza nunca está quieta: deriva despacio y, cuando aparecen los ojos, se va hacia ellos
+  const gira=lim(8+(Math.sin(t*.47)*.6+Math.sin(t*1.13+2)*.25)*3.2-susto*5+mx*4,0,15.999),n=Math.floor(gira);c.drawImage(yoR[n],-960,-1080);c.globalAlpha=gira-n;c.drawImage(yoR[n+1],-960,-1080);c.restore();
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=VIDRIO*ent;g.drawImage(capa,0,0);g.globalAlpha=VIDRIO*.18*ent;g.drawImage(capa,8,5);
+  // aparecen quietas, dan un destello leve y se apagan
+  const e=paso(T.brillo,T.brillo+.7,t)*(1-paso(T.brilloFin-.55,T.brilloFin,t)),destello=Math.exp(-(((t-T.brillo-1.45)/.2)**2));
+  if(e>0){const x=1400-mira.x*20,y=386-mira.y*10,pon=(im,a)=>{g.globalAlpha=e*a;g.drawImage(im,x-132,y-99,264,198);};pon(resplandor,.4+.42*destello);pon(cuencas,.36+.24*destello);}
+  g.globalAlpha=.045*ent;g.drawImage(sucio,0,0,1920,1080);g.restore();}
 
 // ---------- anuncio ----------
 const LH=1010,LE=LH/2920,LW=2224*LE,LX=960-1112*LE,LY=30,IMG={};let logos={},cual='logo';
@@ -216,4 +221,4 @@ function cuadro(ah){{const f=corre?.07:0;mira.x+=((modo?mira.tx:0)-mira.x)*f;mir
   if(suc){pintar(t);ayuda();$('t').value=t;$('reloj').textContent=mm(t)+' / '+mm(DUR);$('play').textContent=corre?'Pausa':t>=DUR?'Repetir':'Reproducir';suc=false;}requestAnimationFrame(cuadro);}
 const cargar=k=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>{logos[k]=prepararLogo(i);ok();};i.onerror=mal;i.src='data:image/png;base64,'+DATOS[k];});
 const foto=b=>{const i=new Image();i.src='data:image/webp;base64,'+b;return i.decode().then(()=>i);};
-Promise.all([cargar('logo'),cargar('guino'),foto(DATOS.apagada).then(i=>{apagada=i;vidrio.getContext('2d').drawImage(i,PX,PY,PW,PH,0,0,480,270);ensuciar();}),foto(DATOS.fondo).then(i=>{fondoR=preparar(i,960,540,'blur(3px) saturate(.55) brightness(1.2)');{const c=fondoR.getContext('2d');c.globalCompositeOperation='lighter';c.fillStyle='#08080d';c.fillRect(0,0,960,540);} /* el vidrio nunca es negro del todo */}),...DATOS.cuarto.map((b,i)=>foto(b).then(f=>{CUADROS[i]=f;}))]).then(()=>{const h=/t=([\d.]+)/.exec(location.hash);if(h){ir(+h[1]);corre=false;}window.LISTO=true;requestAnimationFrame(cuadro);});
+Promise.all([cargar('logo'),cargar('guino'),foto(DATOS.apagada).then(i=>{apagada=i;vidrio.getContext('2d').drawImage(i,PX,PY,PW,PH,0,0,480,270);ensuciar();}),foto(DATOS.fondo).then(i=>{fondoR=preparar(i,960,540,'blur(3px) saturate(.7) brightness(2.4)');}),...DATOS.yo.map((b,i)=>foto(b).then(f=>{yoR[i]=preparar(f,1920,1080,'blur(4px) saturate(.6)');})),...DATOS.cuarto.map((b,i)=>foto(b).then(f=>{CUADROS[i]=f;}))]).then(()=>{const h=/t=([\d.]+)/.exec(location.hash);if(h){ir(+h[1]);corre=false;}window.LISTO=true;requestAnimationFrame(cuadro);});

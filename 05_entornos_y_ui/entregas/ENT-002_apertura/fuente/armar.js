@@ -9,7 +9,7 @@ function reducido(src,nom){const out=path.join(__dirname,nom);if(!fs.existsSync(
   return fs.readFileSync(out).toString('base64');}
 const C=path.join(__dirname,'cuarto'),b64=f=>fs.readFileSync(path.join(C,f)).toString('base64');
 const v={LOGO:reducido(path.join(A,'final','noctodes_completo_blanco.png'),'logo_normal.png'),GUINO:reducido(path.join(A,'guino','noctodes_completo_blanco_guino.png'),'logo_guino.png'),
-  APAGADA:b64('apagada.webp'),PANTALLA:fs.readFileSync(path.join(C,'pantalla.json'),'utf8'),FONDO:b64('fondo.webp'),CUARTO:JSON.stringify(fs.readdirSync(C).filter(f=>/^c\d+\.webp$/.test(f)).sort().map(b64)),
+  APAGADA:b64('apagada.webp'),PANTALLA:fs.readFileSync(path.join(C,'pantalla.json'),'utf8'),FONDO:b64('fondo.webp'),YO:JSON.stringify(fs.readdirSync(C).filter(f=>/^yo\d+\.webp$/.test(f)).sort().map(b64)),CUARTO:JSON.stringify(fs.readdirSync(C).filter(f=>/^c\d+\.webp$/.test(f)).sort().map(b64)),
   GUION:fs.readFileSync(path.join(__dirname,'guion.js'),'utf8').replace('@@SO@@',()=>fs.readFileSync(path.join(__dirname,'so.js'),'utf8'))};
 fs.writeFileSync(path.join(__dirname,'..','apertura.html'),fs.readFileSync(path.join(__dirname,'plantilla.html'),'utf8').replace(/@@(\w+)@@/g,(_,k)=>v[k]));
 console.log('apertura.html',(fs.statSync(path.join(__dirname,'..','apertura.html')).size/1e6).toFixed(1),'MB');
