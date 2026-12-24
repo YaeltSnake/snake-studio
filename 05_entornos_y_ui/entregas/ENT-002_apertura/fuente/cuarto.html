@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><base href="/"><body style="margin:0;background:#000"><script type="module">
+// Filma el cuarto de la demo (TEC-006) sin modificarla. La usa cuarto.mjs.
+import * as THREE from '/libs/three.module.js';
+import { construir, imagenesPendientes } from '/escena/construir.js';
+import { ponerLuces } from '/js/luces.js';
+import { CAMARAS, direccion } from '/js/camaras.js';
+import { v } from '/js/unidades.js';
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
+window.SIN_MURAL=!(await fetch('/referencias/08-mural-ojo-alado.jpg')).ok;const e=new THREE.Scene();e.background=new THREE.Color(0);const cu=construir('realista',{});e.add(cu);const lu=ponerLuces(e,'realista');
+const pide=new Promise(ok=>{const f=()=>imagenesPendientes>(window.SIN_MURAL?1:0)?setTimeout(f,50):ok();f();});
+let lap;cu.traverse(o=>{if(o.isMesh&&o.material.emissiveMap&&Math.abs((o.geometry.parameters?.width??0)-.306)<1e-3)lap=o;});
+const ALTO=.306*9/16;lap.scale.y=ALTO/lap.geometry.parameters.height;lap.material=lap.material.clone();
+const so=await new THREE.TextureLoader().loadAsync('/ent/cuarto/so.png');so.colorSpace=THREE.SRGBColorSpace;so.anisotropy=16;lap.material.emissiveMap=so;lap.material.emissiveIntensity=.9;lap.material.needsUpdate=true;
+cu.updateMatrixWorld(true);const cen=lap.getWorldPosition(new THREE.Vector3()),q=lap.getWorldQuaternion(new THREE.Quaternion()),nor=new THREE.Vector3(0,0,1).applyQuaternion(q);
+const FOV=45,OCUPA=.84,DIST=ALTO/OCUPA/2/Math.tan(FOV*Math.PI/360),cam=new THREE.PerspectiveCamera(FOV,16/9,.02,1000);
+const A=CAMARAS.escritorio,p0=v(...A.pos),d0=v(...direccion(A.rumbo,A.inclinacion));cam.position.copy(p0);cam.lookAt(p0.clone().add(d0));const q0=cam.quaternion.clone();
+const p1=cen.clone().addScaledVector(nor,DIST);cam.position.copy(p1);cam.up.set(0,1,0);cam.lookAt(cen);const q1=cam.quaternion.clone();
+const luzLap=lu.children.find(l=>l.isPointLight&&l.color.getHexString()==='7aa0ff');
+const sacar=(w,h,cal)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(r.domElement,0,0,w,h);return c.toDataURL('image/webp',cal);};
+await pide;
+window.toma=(u,t)=>{cu.userData.animar?.(t);const s=u*u*u*(u*(u*6-15)+10);cam.position.lerpVectors(p0,p1,s);cam.quaternion.slerpQuaternions(q0,q1,s);cam.fov=A.fov+(FOV-A.fov)*s;cam.near=.02;cam.updateProjectionMatrix();r.setSize(1920,1080,false);r.render(e,cam);return sacar(1280,720,.74);};
+window.fija=()=>{cu.userData.animar?.(3);cam.position.copy(p1);cam.quaternion.copy(q1);cam.fov=FOV;cam.near=.02;cam.updateProjectionMatrix();lap.material.emissiveIntensity=0;const a=luzLap.intensity;luzLap.intensity=0;r.setSize(1920,1080,false);r.render(e,cam);const s=sacar(1920,1080,.86);lap.material.emissiveIntensity=.9;luzLap.intensity=a;
+  const P=[[-.153,-.5],[.153,.5]].map(([x,y])=>{const k=lap.localToWorld(new THREE.Vector3(x,y*lap.geometry.parameters.height,0)).project(cam);return[(k.x+1)*960,(1-k.y)*540];});return{s,P};};
+// ---- lo que la pantalla apagada refleja: cámara en la posición espejo del jugador, mirando a través del vidrio ----
+const OJO=.5,ce=new THREE.PerspectiveCamera(2*Math.atan(ALTO/2/OJO)*180/Math.PI,16/9,OJO*1.001,50);ce.position.copy(cen).addScaledVector(nor,-OJO);ce.quaternion.copy(q1).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI));ce.updateMatrixWorld();
+const voltea=(w,hh,cal)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');x.translate(w,0);x.scale(-1,1);x.drawImage(r.domElement,0,0,w,hh);return c.toDataURL('image/webp',cal);};
+// el cuarto a espaldas del jugador, sin la luz de la laptop y con la vista ya acostumbrada a lo oscuro
+window.fondo=(exp=8)=>{const a=luzLap.intensity;luzLap.intensity=0;lu.children.forEach(l=>{if(l.isHemisphereLight){l.userData.i=l.intensity;l.intensity*=3;}});r.toneMappingExposure=exp;r.setSize(1920,1080,false);r.render(e,ce);const s=voltea(960,540,.97);r.toneMappingExposure=1;luzLap.intensity=a;lu.children.forEach(l=>{if(l.isHemisphereLight)l.intensity=l.userData.i;});return s;};
+window.LISTO=true;
+</script>

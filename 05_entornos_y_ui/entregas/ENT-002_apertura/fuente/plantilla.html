@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>ENT-002 · Apertura, prueba 4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#b9bcc0;font:13px Consolas,"Lucida Console",monospace}
+body{display:flex;flex-direction:column}
+#marco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas#c{display:block;max-width:100%;max-height:100%;aspect-ratio:16/9}
+#barra{flex:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px 10px;background:#0c0d10;border-top:1px solid #23262b}
+button{font:inherit;color:#d5d7da;background:#1a1d22;border:1px solid #363b43;padding:6px 11px;cursor:pointer;white-space:nowrap}
+button:hover{background:#262a31}button:focus-visible,input:focus-visible{outline:2px solid #4fd18b;outline-offset:2px}
+#linea{flex:1 1 320px;min-width:220px}#t{width:100%;margin:0;display:block;accent-color:#4fd18b;height:20px}
+#marcas{position:relative;height:17px;margin:0 8px}
+#marcas button{position:absolute;top:0;padding:0 0 0 4px;border:0;border-left:1px solid #59606a;background:none;color:#959ba3;font-size:12px;line-height:16px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#marcas button:hover{color:#fff}
+#reloj{min-width:108px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#marcas{display:none}}
+</style></head><body>
+<div id="marco"><canvas id="c" width="1920" height="1080" role="img" aria-label="Prueba de la cinemática de apertura"></canvas></div>
+<div id="barra"><button id="play">Pausa</button><button id="rein">Reiniciar</button>
+<div id="linea"><input id="t" type="range" min="0" step="0.01" value="0" aria-label="Tiempo"><div id="marcas"></div></div>
+<span id="reloj"></span><button id="modo" title="Jugar: la secuencia espera tus teclas. Ver: corre sola">Modo: jugar</button><button id="logo" title="Compara las dos versiones aprobadas del logo">Logo: normal</button><button id="full">Pantalla completa</button></div>
+<script>
+const DATOS={logo:"@@LOGO@@",guino:"@@GUINO@@",apagada:"@@APAGADA@@",pantalla:@@PANTALLA@@,cuarto:@@CUARTO@@,fondo:"@@FONDO@@"};
+</script>
+<script>
+@@GUION@@
+</script></body></html>
