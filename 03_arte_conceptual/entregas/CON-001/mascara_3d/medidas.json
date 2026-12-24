@@ -1,0 +1,24 @@
+{
+ "escala": {
+  "px_a_mm": 0.45,
+  "nota": "[SUPUESTO] ancho maximo de 168 mm, talla de rostro adulto"
+ },
+ "ancho_rostro": 168.1,
+ "altura_total": 253.8,
+ "separacion_puntas_orejas": 174.6,
+ "altura_orejas_sobre_frente": 46.8,
+ "frente_a_menton": 207,
+ "cuenca_ancho": 56.1,
+ "cuenca_alto": 46.9,
+ "separacion_entre_cuencas": 22.7,
+ "ancho_exterior_cuencas": 135,
+ "centro_ojo_a_menton": 118.8,
+ "pico_largo": 99.9,
+ "pico_ancho_maximo": 30.8,
+ "punta_pico_a_menton": 33.3,
+ "profundidad_total": 115.6,
+ "pico_saliente": 19.1,
+ "pico_sobre_menton": 32,
+ "ceno_sobre_cuenca": 12,
+ "grosor_material": 4
+}
