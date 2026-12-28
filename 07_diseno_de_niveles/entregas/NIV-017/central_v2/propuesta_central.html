@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>NIV-017: la central, propuesta v2</title>
+<style>
+body{margin:0;background:#0b0e13;color:#d5dbe3;font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 20px 80px}
+h1{font-size:30px;margin:0 0 6px;color:#fff}h2{font-size:22px;margin:46px 0 10px;color:#fff}h3{font-size:17px;margin:0 0 4px;color:#ffb347}
+p{margin:8px 0;max-width:76ch}svg{width:100%;height:auto;background:#10141b;border:1px solid #28303c}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #28303c}th{color:#fff}
+td:first-child{color:#ffb347;font-weight:600}.z{border-top:1px solid #28303c;padding:16px 0}.z p{margin:4px 0}b{color:#fff}a{color:#9cc9ea}small{color:#98a3b2}
+svg text{fill:#d5dbe3;font:14px "Segoe UI",sans-serif;text-anchor:middle}svg .n{fill:#fff;font-weight:600;font-size:16px}svg .s{font-size:13px;fill:#a9b4c2}svg .l{text-anchor:start}
+</style></head><body><main>
+<h1>La central: del lugar real al nivel</h1>
+<p>NIV-017, propuesta v2. Todo es [PROPUESTA]; las medidas y los tiempos son [SUPUESTO]. Nada está construido.</p>
+<p><b>Misión:</b> encontrar la conexión por la que el proveedor le entrega la red a Noctodes, encenderla y entrar por ella.</p>
+
+<h2>1. Cómo se divide una central real</h2>
+<p>El mapa sigue el camino de la fibra: entra por el sótano, sube, se ordena, se procesa y se entrega a otras empresas. Energía y clima sostienen todo lo demás.</p>
+<svg viewBox="0 0 1000 500"><defs><marker id="a" markerWidth="6" markerHeight="6" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffb347"/></marker></defs>
+<g fill="#1a212b" stroke="#53606f" stroke-width="1.5"><rect x="110" y="30" width="860" height="80"/><rect x="110" y="130" width="270" height="130"/><rect x="400" y="130" width="270" height="130"/><rect x="690" y="130" width="280" height="130"/><rect x="110" y="280" width="270" height="90"/><rect x="400" y="280" width="270" height="90"/><rect x="690" y="280" width="280" height="90"/><rect x="110" y="400" width="860" height="80" fill="#14222c"/></g>
+<g class="l"><text x="52" y="75">Azotea</text><text x="52" y="200">Piso 1</text><text x="52" y="330">Planta baja</text><text x="52" y="445">Sótano</text></g>
+<text class="n" x="540" y="66">Clima</text><text class="s" x="540" y="90">enfriadores y ventilación</text>
+<text class="n" x="245" y="180">Distribuidor óptico</text><text class="s" x="245" y="204">cada fibra tiene su puerto</text><text class="s" x="245" y="224">equipos OLT de las casas</text>
+<text class="n" x="535" y="180">Sala de equipos</text><text class="s" x="535" y="204">ruteadores y servidores de caché</text><text class="s" x="535" y="224">pasillos fríos y calientes</text>
+<text class="n" x="830" y="180">Sala de interconexión</text><text class="s" x="830" y="204">aquí se entrega la red</text><text class="s" x="830" y="224">a otras empresas</text>
+<text class="n" x="245" y="318">Andén de maquinaria</text><text class="s" x="245" y="342">entran equipos pesados</text>
+<text class="n" x="535" y="318">Energía</text><text class="s" x="535" y="342">rectificadores, baterías, planta</text>
+<text class="n" x="830" y="318">Exclusa de seguridad</text><text class="s" x="830" y="342">dos puertas, una abierta a la vez</text>
+<text class="n" x="560" y="436">Bóveda de cables</text><text class="s" x="560" y="460">la fibra de la calle entra por ductos bajo tierra</text>
+<g fill="none" stroke="#ffb347" stroke-width="3" marker-end="url(#a)"><path d="M10 465H105"/><path d="M390 400V270H245V262"/><path d="M340 245H440"/><path d="M630 245H730"/></g></svg>
+<p><small>Línea ámbar: camino de la fibra. No encontré un plano público completo de una central: el acomodo por pisos es una composición [SUPUESTO] que Producción y QA debe revisar.</small></p>
+
+<h2>2. Datos reales que ya son jugables</h2>
+<div class="t"><table><tr><th>Dato real</th><th>Lo que nos da</th></tr>
+<tr><td>Gas contra incendios</td><td>Una especificación de la Universidad de Houston pide 30 segundos de aviso antes de soltar el gas, y un botón que lo detiene mientras lo mantienes presionado. Es el encierro perfecto.</td></tr>
+<tr><td>Exclusa</td><td>La segunda puerta no abre hasta cerrar la primera. Algunas revisan, con peso o cámaras, que vaya una sola persona.</td></tr>
+<tr><td>Pasillo caliente</td><td>Hay casos de 40 °C detrás de los equipos. Encerrado, el ruido retumba: sirve para esconder tus pasos.</td></tr>
+<tr><td>Bóveda inundada</td><td>El huracán Sandy inundó la de Verizon en Manhattan y arruinó sus cables.</td></tr>
+<tr><td>Sala 641A</td><td>Cuarto de unos 7 x 15 m en un edificio de AT&amp;T, conectado a divisores que copiaban la luz de las fibras troncales. Es el modelo de nuestro cuarto final.</td></tr></table></div>
+
+<h2>3. Nuestro mapa: el anillo</h2>
+<p>El Árbol es el <b>montante</b> de la central: el hueco por donde sube toda la fibra. Las tres ramas se juegan en el orden que quieras y cada una regresa por un atajo.</p>
+<svg viewBox="0 0 1000 700"><defs><marker id="g" markerWidth="6" markerHeight="6" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6bffb3"/></marker></defs>
+<g fill="none" stroke="#8a97a8" stroke-width="16"><path d="M500 540V430"/><path d="M290 340H410"/><path d="M590 340H710"/><path d="M560 270L640 180"/><path d="M560 120H440"/></g>
+<g fill="none" stroke="#4fb3d9" stroke-width="16"><path d="M830 410V500"/><path d="M710 610H380"/></g>
+<g fill="none" stroke="#6bffb3" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#g)"><path d="M320 180L432 278"/><path d="M770 410V440H610L568 412"/><path d="M170 270V215H330L418 292"/></g>
+<g stroke="#53606f" stroke-width="1.5" fill="#1a212b"><rect x="50" y="270" width="240" height="140"/><rect x="710" y="270" width="240" height="140"/><rect x="560" y="50" width="260" height="130"/><rect x="180" y="50" width="260" height="130"/><rect x="400" y="480" width="200" height="90"/><circle cx="500" cy="340" r="95" fill="#2b2418" stroke="#ffb347" stroke-width="2"/><rect x="710" y="500" width="240" height="150" fill="#14222c"/><rect x="310" y="585" width="70" height="55" fill="#14222c"/><rect x="50" y="530" width="240" height="140" fill="#301716" stroke="#ff6a5c" stroke-width="2"/></g><path d="M290 610H310" stroke="#4fb3d9" stroke-width="16"/>
+<text class="n" x="500" y="335">El Árbol</text><text class="s" x="500" y="358">centro del nivel</text>
+<text class="n" x="500" y="522">La Nave</text><text class="s" x="500" y="546">llegada</text>
+<text class="n" x="170" y="325">Distribuidor</text><text class="s" x="170" y="349">defiende la búsqueda</text><text x="170" y="380" style="fill:#ffb347">obtienes: DÓNDE</text>
+<text class="n" x="830" y="325">Energía</text><text class="s" x="830" y="349">a oscuras</text><text x="830" y="380" style="fill:#ffb347">obtienes: EL PASO</text>
+<text class="n" x="690" y="98">Sala de equipos</text><text class="s" x="690" y="122">la Troncal te caza</text><text x="690" y="153" style="fill:#ffb347">obtienes: LA LUZ</text>
+<text class="n" x="310" y="108">Caché</text><text class="s" x="310" y="132">te encierran</text>
+<text class="n" x="830" y="565">Galería inundada</text><text class="s" x="830" y="589">agua electrificada</text>
+<text class="s" x="345" y="617">Exclusa</text>
+<text class="n" x="170" y="590">Sala sin número</text><text class="s" x="170" y="614">la conexión a Noctodes</text>
+<text class="s" x="545" y="640">pasa por debajo de la Nave</text></svg>
+<p><small>Gris: paso normal. Azul: sótano, se abre al final. Verde punteado: atajo de regreso.</small></p>
+<p><b>Las tres cosas que necesitas:</b> <b>dónde</b>, el número del puerto; <b>la luz</b>, un módulo óptico, la pieza real que enciende una fibra; y <b>el paso</b>, corriente para abrir la exclusa. Con las tres bajas al sótano.</p>
+<p>Desde la rejilla de la Nave, al empezar, se alcanza a ver abajo la puerta de la Sala sin número. La meta siempre estuvo bajo tus pies.</p>
+
+<h2>4. El sello de cada zona</h2>
+<div class="z"><h3>La Nave: elegir tu entrada</h3><p>Andén de maquinaria. Tres rutas a la cabina, una cámara y pocos latiguillos. Desde ahí abres la compuerta y huyes.</p><p><b>Toque inquietante:</b> no trabaja nadie desde hace años, pero las pantallas siguen saludando al turno por su nombre.</p></div>
+<div class="z"><h3>El Árbol: el lugar que cambia</h3><p>Conecta todo y casi no se pelea. Con cada cosa que consigues baja una rama, se abre otra altura y se apagan más luces.</p><p><b>Toque inquietante:</b> cuando vuelves, los cables no están donde los dejaste.</p></div>
+<div class="z"><h3>Distribuidor: defender</h3><p>La v6 mejorada. Tu computadora busca una fibra sin dueño; los latiguillos intentan desconectarla.</p><p><b>Toque inquietante:</b> un brazo robótico conecta y desconecta casas solo. Cada puerto lleva el apellido de una familia.</p></div>
+<div class="z"><h3>Energía: recuperar la luz</h3><p>A oscuras, con las chispas como única guía. Reconectas tres bancos de baterías; cada uno enciende una parte y despierta a lo que dormía ahí.</p><p><b>Consecuencia:</b> la corriente vuelve también al agua del sótano.</p></div>
+<div class="z"><h3>Sala de equipos: ir por la pieza</h3><p>Sacas el módulo de un ruteador encendido mientras ronda la Troncal. El pasillo caliente tapa tu ruido, pero no te deja oírla; en el frío se oye todo.</p><p><b>Toque inquietante:</b> al sacarlo, un barrio entero se apaga en el mapa de la pared. Lo hiciste tú.</p></div>
+<div class="z"><h3>Caché: el encierro</h3><p>Es la salida de la Sala de equipos. Se cierran las puertas y empieza la cuenta de 30 segundos del gas. Hay un botón en cada extremo: presionarlo detiene la cuenta, pero ahí no puedes disparar. Alternas entre pelear, detenerla y soltar los tres seguros de la puerta.</p><p><b>Sigilo:</b> si entras sin alertar, cortas un seguro antes de que empiece.</p><p><b>Toque inquietante:</b> aquí se guardan copias de lo que la gente ve. Hay videos con fecha de mañana.</p></div>
+<div class="z"><h3>Galería inundada: cruzar sin tocar el agua</h3><p>Avanzas sobre racks caídos, tiras otros para hacer puente y apartas cables vivos. Anguilas de cable.</p></div>
+<div class="z"><h3>Exclusa: el silencio</h3><p>Veinte segundos encerrado, sin enemigos. La báscula te revisa y la pantalla dice: <b>«Ocupantes: 2»</b>. Nunca se explica en el nivel.</p></div>
+<div class="z"><h3>Sala sin número: el final</h3><p>Un cuarto limpio y blanco que no está en los planos. Todo lo que pasa por la central se copia aquí. Pones el módulo, enciendes el puerto y las raíces del Árbol bajan por el techo: es la serpiente gigante. Al vencerla, entras por el cable.</p></div>
+
+<h2>5. Qué se repite y qué no</h2>
+<p>Disparar, patear, cerrar salidas, esconderse y esquivar cámaras funcionan en todas partes. Solo cambia lo que cada zona te pide. Los latiguillos aparecen en casi todas; la Troncal, solo en la Sala de equipos y al salir de ella.</p>
+<p><b>Aspecto:</b> concreto y acero reales, con una sola capa de futuro cercano: el edificio se opera solo y te habla con cortesía. Sin hologramas ni neón. Entre más cerca de Noctodes, más limpio, blanco y frío.</p>
+<p><b>Clima</b> sale del camino obligatorio. El enredadero puede ser una zona opcional o pasar a otro nivel; así el recorrido queda en unos 25 minutos.</p>
+
+<h2>6. Otras formas de acomodarlo</h2>
+<div class="t"><table><tr><th>Opción</th><th>Ventaja</th><th>Costo</th></tr>
+<tr><td>A. El anillo (recomendada)</td><td>Libre, fácil de ubicarse: el Árbol siempre está al centro. Se construye zona por zona.</td><td>El Árbol tiene que sentirse distinto en cada regreso.</td></tr>
+<tr><td>B. La torre</td><td>Subes piso por piso y al final caes hasta el sótano. La más espectacular.</td><td>Casi lineal. Muchos pisos encimados exigen más al motor.</td></tr>
+<tr><td>C. Dos caminos gemelos</td><td>Las centrales duplican rutas por seguridad: una para sigilo y otra para acción.</td><td>El doble de cuartos; cada jugador ve la mitad.</td></tr></table></div>
+
+<h2>7. Lo que falta verificar</h2>
+<p>Producción y QA: el acomodo por pisos, el agua electrificada, los paneles de fibra robóticos, el cambio de módulo óptico en un equipo encendido y si el botón del gas funciona igual en otros sistemas. Un sistema real no encierra a la gente: aquí es el edificio quien lo decide. La Troncal necesita reglas de oído para los pasillos.</p>
+<h2>Fuentes</h2>
+<p><small>Leídas: <a href="https://en.wikipedia.org/wiki/Room_641A">Sala 641A</a> · <a href="https://www.datacenterknowledge.com/archives/2012/11/19/verizon-cable-vault-sandy/">Bóveda de Verizon tras Sandy</a> · <a href="https://phoenixnap.com/blog/meet-me-room">Sala de interconexión, phoenixNAP</a>.<br>Consultadas solo en el resumen del buscador: <a href="https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/21-22-00-clean-agent-fire-suppr-syst.pdf">Gas, Universidad de Houston</a> · <a href="https://en.wikipedia.org/wiki/Mantrap_(access_control)">Exclusas</a> · <a href="https://www.techtarget.com/it-infrastructure/tip/Explore-hot-and-cold-aisle-containment-for-your-data-center">Pasillos fríos y calientes</a> · <a href="https://www.globalspec.com/reference/79255/203279/into-the-central-office">Bóveda de cables en el sótano</a> · <a href="https://ziplyfiber.com/blogs/article/central-office">Equipos OLT, Ziply Fiber</a>.</small></p>
+</main></body></html>
