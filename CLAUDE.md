@@ -10,7 +10,7 @@ Este repositorio es un estudio de desarrollo dividido por departamentos. Joshua 
 - Detalle completo en `canon/`.
 
 ## Estado actual
-- Trabajando en: Owl (CON-001, la máscara ya es canon y falta la capucha). Después, el prólogo: cinemática de apertura y nivel 0.
+- Trabajando en: el prólogo. En pulido: guardia y sala de combate de la central (NIV-017), Owl de cuerpo completo (CON-001), serpientes, latiguillo y marañas (CON-002), cuarto y apagón (ENT-009). Falta: definir la estética (ART-008), la metodología (PRO-004) y después las skills (PRO-005).
 - Actualiza esta sección cuando cambie el foco.
 
 ## Departamentos
