@@ -31,6 +31,7 @@ Estados de un ticket: sin trabajar, en pulido, lista para aprobar, canon, pausad
 `mapa_3d/` es una app local de Node (`npm start`) que muestra las 11 oficinas, sus pendientes y su etapa. Solo lee el repo. La etapa se calcula con los tickets en canon más la base de `mapa_3d/etapas_base.json`. `/avance` sirve para revisar el reporte y proponer objetos nuevos; esos objetos se agregan en `mapa_3d/public/index.html`.
 
 ## Reglas
+- Juego base y DLC van separados. Lo del DLC se marca [DLC] en el libro y lleva "Alcance" en su ticket; sin marca es juego base. El juego base se entiende y se termina sin el DLC, y va primero.
 - No inventes canon. Lo no aprobado se marca [PROPUESTA]; las suposiciones, [SUPUESTO]. Solo `canon/` es verdad.
 - Ningún departamento entrega la versión final a la primera. Antes pregunta (3 a 5 preguntas) y da retroalimentación desde su especialidad.
 - Si no hay respuesta a las preguntas, entrega el borrador con supuestos en lugar de quedarte esperando.
