@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El apagón y el pasillo · prototipo ENT-009</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 14px/1.5 Consolas, "Courier New", monospace; color: #e4e0d4; }
+  #escena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hud { position: absolute; pointer-events: none; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+  #mision { left: 20px; top: 16px; font-size: 16px; }
+  #mensaje, #accion, #sub { left: 50%; transform: translateX(-50%); text-align: center; max-width: 80ch; width: max-content; }
+  #accion { top: 57%; font-size: 15px; } #accion:not(:empty), #mision:not(:empty), #mensaje:not(:empty), #sub:not(:empty), #ayuda { background: #07060bd0; padding: 3px 10px; } #mensaje { bottom: 21%; font-size: 16px; } #sub { bottom: 9%; font-size: 19px; }
+  #mira { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #fffa; border-radius: 50%; display: none; }
+  #ayuda { left: 20px; bottom: 14px; white-space: pre-wrap; font-size: 12px; opacity: .85; }
+  #negro { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #portada, #final { position: absolute; inset: 0; background: #07060b; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; padding: 20px; }
+  #portada { cursor: pointer; } #portada h1, #final h1 { font-size: 26px; font-weight: 600; margin: 0; } #portada p, #final p { margin: 0; max-width: 62ch; color: #b5b0a4; }
+  #carga { color: #ffcf94 !important; } #final { display: none; background: #07060bd9; pointer-events: none; }
+  /* etapa de código: pestaña, ficha y barra de estado */
+  #pestana, #ficha, #estado { display: none; position: absolute; pointer-events: none; background: #12141ce8; color: #c8ccda; }
+  .codigo #pestana, .codigo #estado { display: flex; } body:not(.codigo) #ficha { display: none !important; }
+  #pestana { left: 0; top: 0; right: 0; height: 30px; align-items: stretch; background: #0b0d13e0; } #pestana b { font-weight: 400; background: #1a1d28; border-top: 2px solid #ff6bdb; padding: 4px 16px 0; color: #fff; } #pestana span { padding: 5px 14px 0; font-size: 12px; color: #8a90a6; }
+  #ficha { left: calc(50% + 34px); top: calc(50% + 26px); padding: 8px 12px; border: 1px solid #3a4058; max-width: 52ch; font-size: 13px; } #ficha .que { color: #7fb08a; } #ficha .med { color: #9aa0b8; } #ficha pre { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid #2c3146; font: inherit; font-size: 12px; white-space: pre-wrap; }
+  #ficha i { font-style: normal; } .k1 { color: #ff6bdb; } .k2 { color: #ffb85c; } .k3 { color: #9eff8c; } .k4 { color: #66dbff; } .k5 { color: #a8aedb; }
+  #estado { left: 0; right: 0; bottom: 0; height: 24px; align-items: center; gap: 22px; padding: 0 14px; background: #1d2a4ae8; font-size: 12px; } #estado .r { margin-left: auto; }
+  .codigo #accion { left: auto; right: calc(50% + 30px); transform: none; top: calc(50% + 26px); }
+  .codigo #mision { top: 42px; } .codigo #ayuda { bottom: 34px; } .codigo #sub { bottom: 12%; }
+  label { cursor: pointer; padding: 8px; } .oculto { display: none; }
+</style>
+</head>
+<body>
+<canvas id="escena"></canvas>
+<div id="mision" class="hud"></div><div id="mira" class="hud"></div><div id="accion" class="hud"></div>
+<div id="mensaje" class="hud"></div><div id="sub" class="hud"></div><div id="ayuda" class="hud"></div>
+<div id="pestana"></div><div id="ficha"></div><div id="estado"><span>main*</span><span>0 errores · 3 avisos</span><span class="r" id="linea">Ln 1, Col 1</span><span>Espacios: 2</span><span>UTF-8</span><span>JavaScript</span></div>
+<div id="negro"></div>
+<div id="final"><h1>Se encendió el nivel 1</h1><p>[PROPUESTA] Cierre sin confirmar. Tecla 1: volver al cuarto con luz. Teclas 2 a 9: ir a una parte.</p></div>
+<div id="portada">
+  <h1>El apagón y el pasillo</h1>
+  <p>Prototipo ENT-009. Caminas con WASD, miras con el ratón y usas con E. Se oye mejor con audífonos.</p>
+  <label><input type="checkbox" id="suave"> Reducir destellos</label>
+  <p id="carga">Cargando...</p>
+</div>
+<script type="module" src="js/apagon/principal.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>NIV-017: guardias, vigilancia y ritmo</title><style>
+body{margin:0;background:#0b0e13;color:#d5dbe3;font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 20px 80px}
+h1{font-size:30px;margin:0 0 6px;color:#fff}h2{font-size:22px;margin:46px 0 10px;color:#fff}h3{font-size:17px;margin:0 0 4px;color:#ffb347}
+p{margin:8px 0;max-width:76ch}svg{width:100%;height:auto;background:#10141b;border:1px solid #28303c}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #28303c}th{color:#fff}
+td:first-child{color:#ffb347;font-weight:600}.z{border-top:1px solid #28303c;padding:16px 0}.z p{margin:4px 0}b{color:#fff}a{color:#9cc9ea}small{color:#98a3b2}
+svg text{fill:#d5dbe3;font:14px "Segoe UI",sans-serif;text-anchor:middle}svg .n{fill:#fff;font-weight:600;font-size:16px}svg .s{font-size:13px;fill:#a9b4c2}svg .l{text-anchor:start}
+</style></head><body><main>
+<h1>La central: guardias, vigilancia y ritmo</h1>
+<p>NIV-017, propuesta v3. Conserva el mapa en anillo de la v2 y cambia cómo se juega. Todo es [PROPUESTA]; los números son [SUPUESTO]. Nada está construido.</p>
+
+<h2>1. Por qué las zonas no sonaban divertidas</h2>
+<p>Eran encargos: ve, toma, regresa. El cuarto de los latiguillos divierte por otra cosa: enemigos que te obligan a moverte, salidas que puedes cerrar y decisiones cada pocos segundos.</p>
+<p><b>Regla nueva:</b> cada zona es primero un buen cuarto de pelea, con rutas en círculo, alturas y salidas que se cierran. El encargo solo le pone un giro.</p>
+
+<h2>2. Tres bandos</h2>
+<div class="t"><table><tr><th>Bando</th><th>Cómo presiona</th><th>Cómo lo aprovechas</th></tr>
+<tr><td>Guardias</td><td>Disparan a distancia, se cubren, piden ayuda por radio y revisan lo raro.</td><td>Se derriban por la espalda, se separan con ruido y sueltan munición.</td></tr>
+<tr><td>Latiguillos y Troncal</td><td>Te sacan de tu cobertura.</td><td>Van hacia el ruido: los disparos de un guardia los atraen.</td></tr>
+<tr><td>El edificio</td><td>Cámaras, puertas, luces y gas.</td><td>Se hackea o se rompe, con consecuencias distintas.</td></tr></table></div>
+<p><b>Lo que lo hace especial:</b> guardias y criaturas también son enemigos entre sí. Abres una salida en un cuarto con tres guardias y las criaturas hacen el trabajo. Sirve para quien planea y para quien quiere caos.</p>
+<p>El guardia te hace cubrirte y el latiguillo te hace correr. Juntos no dejan quedarse quieto.</p>
+<p><b>Toque inquietante:</b> los guardias no saben qué cuidan. Reportan ruidos en las paredes y la respuesta siempre es: «Gracias. Continúe su ronda».</p>
+
+<h2>3. La vigilancia</h2>
+<div class="t"><table><tr><th>Lo que haces</th><th>Lo que pasa</th></tr>
+<tr><td>Rompes una cámara</td><td>Queda muerta. El vigilante manda a revisar: 1 guardia en fácil y normal, 2 en difícil. También sirve de carnada.</td></tr>
+<tr><td>La hackeas</td><td>Imagen congelada 20 s. Nadie sospecha y luego vuelve sola. Si repites la misma tres veces, mandan a alguien.</td></tr>
+<tr><td>Te ve 1.5 s</td><td>Llega una patrulla al último lugar donde te vio, no a donde estás.</td></tr>
+<tr><td>Derribas a un guardia</td><td>Si tenía que reportarse, a los 30 s alguien pregunta por él. Puedes contestar por su radio una sola vez.</td></tr>
+<tr><td>Eliminas al vigilante en silencio</td><td>Las cámaras siguen grabando, pero nadie las mira. Ya no hay avisos por cámara.</td></tr>
+<tr><td>Destruyes la central de vigilancia</td><td>Mismo resultado, con ruido: los guardias cercanos llegan a pelear.</td></tr></table></div>
+<p>Los guardias aún te ven, te oyen y avisan por radio: quitar la vigilancia ayuda, pero no apaga el nivel. La alerta baja a los 25 s sin verte y nunca termina la partida.</p>
+
+<h2>4. Mapa por pisos</h2>
+<p>El anillo se reparte en cuatro alturas. Las escaleras y los montacargas esconden el portal que une un piso con otro.</p>
+<svg viewBox="0 0 1000 560"><g fill="#1a212b" stroke="#53606f" stroke-width="1.5"><rect x="120" y="30" width="250" height="95"/><rect x="630" y="30" width="330" height="95" fill="#301716" stroke="#ff6a5c"/><rect x="120" y="150" width="250" height="95"/><rect x="630" y="150" width="330" height="95"/><rect x="120" y="270" width="250" height="95"/><rect x="630" y="270" width="330" height="95"/><rect x="120" y="430" width="250" height="95" fill="#14222c"/><rect x="630" y="430" width="330" height="95" fill="#14222c"/><rect x="420" y="30" width="160" height="495" fill="#2b2418" stroke="#ffb347"/></g>
+<g stroke="#8a97a8" stroke-width="12"><path d="M370 205H420M580 205H630M370 330H420M580 330H630"/></g>
+<g stroke="#4fb3d9" stroke-width="12"><path d="M850 365V430M630 490H370"/></g>
+<g fill="none" stroke="#ff6a5c" stroke-width="12"><path d="M580 95H630"/></g>
+<g fill="none" stroke="#6bffb3" stroke-width="4" stroke-dasharray="8 6"><path d="M690 270V245M690 150V125"/></g>
+<text x="58" y="82">Entrepiso</text><text x="58" y="202">Piso 1</text><text x="58" y="322">Planta baja</text><text x="58" y="482">Sótano</text>
+<text class="n" x="245" y="75">Caché</text><text class="s" x="245" y="98">encierro con gas</text>
+<text class="n" x="795" y="75">Central de vigilancia</text><text class="s" x="795" y="98">un vigilante, todas las cámaras</text>
+<text class="n" x="245" y="195">Distribuidor</text><text class="s" x="245" y="218">defender la búsqueda</text>
+<text class="n" x="795" y="195">Sala de equipos</text><text class="s" x="795" y="218">robar el módulo</text>
+<text class="n" x="245" y="315">La Nave</text><text class="s" x="245" y="338">llegada y primer puesto de cámaras</text>
+<text class="n" x="795" y="315">Energía</text><text class="s" x="795" y="338">recuperar la luz</text>
+<text class="n" x="245" y="475">Sala sin número</text><text class="s" x="245" y="498">conexión a Noctodes</text>
+<text class="n" x="795" y="475">Galería inundada</text><text class="s" x="795" y="498">agua electrificada</text>
+<rect x="440" y="250" width="120" height="66" fill="#2b2418"/><text class="n" x="500" y="277">El Árbol</text><text class="s" x="500" y="300">une los pisos</text><rect x="472" y="466" width="56" height="48" fill="#14222c"/><text class="s" x="500" y="495">Exclusa</text></svg>
+<p><small>Rojo: puerta principal de vigilancia, corta y custodiada. Verde punteado: ruta difícil por Energía, el piso falso y las charolas del techo; sale a espaldas del vigilante. Azul: sótano, se abre con las tres cosas. A Caché se llega desde la Sala de equipos, por una pasarela que rodea el Árbol.</small></p>
+<p>La ventana de vigilancia da al Árbol: desde el principio ves al vigilante allá arriba. Es una meta que tú te pones; nadie te obliga a ir.</p>
+
+<h2>5. ¿Libre o por secciones?</h2>
+<p><b>Las dos: libre entre zonas, con tres momentos cerrados.</b> El anillo se explora como Quake y conserva la vida del edificio de Half-Life. Los encierros ponen los picos de tensión.</p>
+<div class="t"><table><tr><th>Momento cerrado</th><th>Frenético</th><th>Sigiloso o con plan</th></tr>
+<tr><td>Distribuidor</td><td>Activas la búsqueda y aguantas las oleadas de latiguillos.</td><td>Antes cierras salidas y dejas a los guardias como barrera: pelean por ti.</td></tr>
+<tr><td>Caché</td><td>Gas, botón, seguros y enemigos que entran sin parar.</td><td>Cortas los seguros desde el techo antes de entrar; pasas con uno solo por abrir.</td></tr>
+<tr><td>Sala sin número</td><td>La serpiente gigante, a tiros.</td><td>También se pelea, pero lo que preparaste (salidas, corriente) la debilita.</td></tr></table></div>
+<p>Los enemigos que salen sin parar siempre vienen de una salida visible que se puede cerrar, y solo en estos momentos. Fuera de ellos, una zona limpia se queda limpia: el sigilo vale la pena.</p>
+
+<h2>6. Para que ninguno aburra</h2>
+<p><b>Sigilo activo:</b> agachado avanzas rápido, derribar toma un segundo y ningún escondite pide esperar más de 5 s. Si te descubren, puedes pelear, huir y volver a esconderte.</p>
+<p><b>Acción con cabeza:</b> hacer ruido trae más enemigos, y también más munición y vida. Romper la vigilancia a tiros corta los refuerzos: también al que dispara le conviene ir.</p>
+<p><b>Cambiar de estilo sin castigo:</b> mitad del cuarto en silencio y la otra mitad a tiros es la partida normal.</p>
+
+<h2>7. Las zonas, otra vez</h2>
+<div class="t"><table><tr><th>Zona</th><th>El cuarto</th><th>El giro</th></tr>
+<tr><td>Nave</td><td>Andén alto con contenedores, grúa y pasarela. 3 guardias, 2 cámaras.</td><td>Enseña todo en pequeño: su cabina es un puesto de cámaras. Puedes soltar la carga de la grúa.</td></tr>
+<tr><td>Distribuidor</td><td>La v6, con mirador y 8 salidas.</td><td>Primero hay guardias; al activar la búsqueda llegan las criaturas y se arman tres bandos.</td></tr>
+<tr><td>Energía</td><td>Pasillos entre baterías que explotan. Guardias con linterna.</td><td>Tú controlas la luz: a oscuras no te ven; encendida, ves a los latiguillos.</td></tr>
+<tr><td>Sala de equipos</td><td>Pasillos paralelos fríos y calientes, con techo y piso falso.</td><td>Al sacar el módulo se cierran los pasillos y despierta la Troncal, que caza a todos, guardias incluidos.</td></tr>
+<tr><td>Caché</td><td>Cuarto redondo de dos alturas.</td><td>Encierro con gas.</td></tr>
+<tr><td>Galería</td><td>Canal con racks caídos.</td><td>El agua mata a quien la toque: tira a guardias y latiguillos.</td></tr></table></div>
+
+<h2>8. Que se sienta un lugar de trabajo</h2>
+<p>Lo que quiero tomar de Half-Life 1 y Doom es el método, no sus diseños: industria pesada con lógica de empresa.</p>
+<p><b>Se entiende sin mapa:</b> líneas de color en el piso que llevan a cada departamento, letreros y números de sala. La Sala sin número es la única sin línea.</p>
+<p><b>Todo sirve para algo:</b> montacargas, grúa, esclusas, tuberías y tableros funcionan y se usan en pelea.</p>
+<p><b>Había gente:</b> casilleros, comedor de turno, bitácoras, un café aún caliente junto a los monitores. Corrige la v2, que decía que no trabajaba nadie: ahora solo quedan guardias, los técnicos ya fueron reemplazados.</p>
+<p><b>Lo espacial, con medida:</b> compuertas pesadas, pasillos con costillas de acero, luz desde el piso y una voz amable. Una sola pieza imposible: el Árbol.</p>
+
+<h2>9. Orden de trabajo</h2>
+<p><b>1. El guardia en el cuarto vacío.</b> Ver, oír, revisar, cubrirse, disparar, avisar y ser derribado. Con unos latiguillos, para probar que pelean entre sí.</p>
+<p><b>2. Nave v1 sencilla.</b> Tres guardias, dos cámaras, la cabina con vigilante y tres rutas. Es el sistema completo en 2 a 3 minutos.</p>
+<p><b>3. Si divierte de las dos formas,</b> sigue el Árbol y una zona por entrega. Si no, se corrige ahí, antes de construir seis cuartos.</p>
+<h2>10. Riesgos</h2>
+<p>El guardia es el enemigo más costoso hasta ahora: cobertura, radio y revisar. La primera versión lleva solo lo del paso 1. Tecnología debe confirmar los pisos encimados con portales. El aspecto del guardia pasa por Arte conceptual (CON-004) y las cámaras se enlazan con NIV-010.</p>
+</main></body></html>

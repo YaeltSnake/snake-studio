@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Filtro de la portada</title><body style="margin:0;background:#222"><img id="i" style="display:none">
+<script>
+// Pasa la portada de Joshua a textura de videojuego: menos resolución, paleta corta y trama ligera.
+// La abre herramientas/portada.mjs. Aquí no se dibuja nada nuevo.
+const FIJOS = [[24, 34, 58], [40, 56, 92]];  // el azul del antifaz: es poca superficie y la paleta corta lo perdía
+function filtrar(img, { w, colores, trama, nitidez, puntos, prop = 1206 / 832 }) {
+  const h = Math.round(w * prop), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  // se baja por mitades para no perder las líneas finas
+  let s = img, sw = img.naturalWidth, sh = img.naturalHeight;
+  while (sw / 2 > w) { const t = document.createElement('canvas'); t.width = sw >>= 1; t.height = sh >>= 1; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(s, 0, 0, sw, sh); s = t; }
+  g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, w, h);
+  const D = g.getImageData(0, 0, w, h), d = D.data, o = Float32Array.from(d), px = (x, y, k) => o[(Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))) * 4 + k];
+  const f = new Float32Array(w * h * 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let k = 0; k < 3; k++) {
+    const v = px(x, y, k), m = (px(x - 1, y, k) + px(x + 1, y, k) + px(x, y - 1, k) + px(x, y + 1, k)) / 4; let r = v + (v - m) * nitidez; r = (r - 118) * 1.1 + 122; f[(y * w + x) * 3 + k] = Math.max(0, Math.min(255, r));
+  }
+  // paleta propia de la imagen (k-medias con arranque fijo: siempre sale igual)
+  const mu = []; for (let i = 0; i < w * h; i += 7) mu.push([f[i * 3], f[i * 3 + 1], f[i * 3 + 2]]);
+  const dist = (a, b) => 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2, pal = [mu[0]]; const min = mu.map((p) => dist(p, pal[0]));
+  while (pal.length < colores) { let j = 0; min.forEach((v, i) => { if (v > min[j]) j = i; }); pal.push([...mu[j]]); mu.forEach((p, i) => { min[i] = Math.min(min[i], dist(p, mu[j])); }); }
+  const cerca = (p) => { let b = 0, e = 1e9; pal.forEach((q, i) => { const v = dist(p, q); if (v < e) { e = v; b = i; } }); return b; };
+  for (let n = 0; n < 10; n++) { const a = pal.map(() => [0, 0, 0, 0]); for (const p of mu) { const j = a[cerca(p)]; j[0] += p[0]; j[1] += p[1]; j[2] += p[2]; j[3]++; } a.forEach((j, i) => { if (j[3]) pal[i] = [j[0] / j[3], j[1] / j[3], j[2] / j[3]]; }); }
+  pal.push(...FIJOS);
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, t = ((B[(y % 4) * 4 + (x % 4)] + 0.5) / 16 - 0.5) * trama; let p = [f[i * 3] + t, f[i * 3 + 1] + t, f[i * 3 + 2] + t];
+    if (puntos) { const u = (x + y) / puntos, v = (x - y) / puntos, r = Math.hypot(u - Math.round(u), v - Math.round(v)), l = (p[0] + p[1] + p[2]) / 765; if (l > 0.18 && l < 0.7 && r < 0.42 * (1 - l)) p = p.map((q) => q * 0.8); }
+    const q = pal[cerca(p)]; d[i * 4] = q[0]; d[i * 4 + 1] = q[1]; d[i * 4 + 2] = q[2]; d[i * 4 + 3] = 255;
+  }
+  g.putImageData(D, 0, 0); return c;
+}
+const LOMO = location.hash === '#lomo';
+const img = document.getElementById('i'); img.onload = () => { document.title = 'listo'; document.body.dataset.png = filtrar(img, LOMO ? { w: 88, colores: 24, trama: 5, nitidez: 0.5, puntos: 0, prop: img.naturalHeight / img.naturalWidth } : { w: 320, colores: 38, trama: 6, nitidez: 0.6, puntos: 4 }).toDataURL('image/png'); }; img.src = `../../ENT-009_cuarto/${LOMO ? 'lomo_trueno.jpg' : 'portada_joshua_v2.webp'}`;
+</script></body>

@@ -10,7 +10,7 @@ Este repositorio es un estudio de desarrollo dividido por departamentos. Joshua 
 - Detalle completo en `canon/`.
 
 ## Estado actual
-- Trabajando en: la cinemática de apertura (ENT-002) con la animación de Owl (CON-001, falta la capucha) y la primera secuencia de hackeo (JUE-018). La demo del cuarto se pule en paralelo.
+- Trabajando en: el prólogo. En pulido: guardia y sala de combate de la central (NIV-017), Owl de cuerpo completo (CON-001), serpientes, latiguillo y marañas (CON-002), cuarto y apagón (ENT-009). Falta: definir la estética (ART-008), la metodología (PRO-004) y después las skills (PRO-005). También abiertos: la cinemática de apertura (ENT-002) y la primera secuencia de hackeo (JUE-035).
 - El cuarto es el **prólogo**: lleva los gráficos más realistas y detallados. El capítulo 1 es el retro. No confundirlos.
 - Actualiza esta sección cuando cambie el foco.
 
@@ -32,6 +32,7 @@ Estados de un ticket: sin trabajar, en pulido, lista para aprobar, canon, pausad
 `mapa_3d/` es una app local de Node (`npm start`) que muestra las 11 oficinas, sus pendientes y su etapa. Solo lee el repo. La etapa se calcula con los tickets en canon más la base de `mapa_3d/etapas_base.json`. `/avance` sirve para revisar el reporte y proponer objetos nuevos; esos objetos se agregan en `mapa_3d/public/index.html`.
 
 ## Reglas
+- Juego base y DLC van separados. Lo del DLC se marca [DLC] en el libro y lleva "Alcance" en su ticket; sin marca es juego base. El juego base se entiende y se termina sin el DLC, y va primero.
 - No inventes canon. Lo no aprobado se marca [PROPUESTA]; las suposiciones, [SUPUESTO]. Solo `canon/` es verdad.
 - Ningún departamento entrega la versión final a la primera. Antes pregunta (3 a 5 preguntas) y da retroalimentación desde su especialidad.
 - Si no hay respuesta a las preguntas, entrega el borrador con supuestos en lugar de quedarte esperando.

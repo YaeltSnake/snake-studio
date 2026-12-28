@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Materiales · dos estilos</title>
+<style>
+  body { margin: 0; background: #0d0b14; color: #d8d4ee; font: 14px/1.5 Consolas, monospace; padding: 28px; }
+  h1 { margin: 0 0 4px; font: 600 26px/1.2 system-ui, sans-serif; color: #fff; }
+  p.sub { margin: 0 0 24px; color: #9c96bb; }
+  .fila { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 20px; align-items: start; margin-bottom: 26px; }
+  .nombre b { display: block; color: #fff; font: 600 16px/1.3 system-ui, sans-serif; margin-bottom: 4px; }
+  .nombre span { color: #9c96bb; }
+  figure { margin: 0; }
+  figcaption { margin-top: 6px; color: #9c96bb; }
+  canvas.muestra { width: 100%; aspect-ratio: 2 / 1; display: block; border: 1px solid #2c2840; }
+  .cab { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 20px; margin-bottom: 10px; color: #fff; font: 600 15px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Materiales del cuarto · realista contra pintado a mano</h1>
+<p class="sub">Cada muestra repite la textura 2 × 1 veces para ver que no se note la costura. Elige un estilo, o uno por material.</p>
+<div class="cab"><div></div><div>A · Realista</div><div>B · Pintado a mano</div></div>
+<div id="filas"></div>
+<script type="module">
+import { MATERIALES, textura } from './js/texturas.js';
+const filas = document.getElementById('filas');
+for (const [clave, m] of Object.entries(MATERIALES)) {
+  const fila = document.createElement('div');
+  fila.className = 'fila';
+  fila.innerHTML = `<div class="nombre"><b>${m.nombre}</b><span>un cuadro = ${m.metros} m</span></div>`;
+  for (const estilo of ['realista', 'pintado']) {
+    const t = textura(clave, estilo).color;
+    const c = document.createElement('canvas');
+    c.className = 'muestra';
+    c.width = 1024; c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(t, 0, 0, 512, 512); ctx.drawImage(t, 512, 0, 512, 512);
+    const fig = document.createElement('figure');
+    fig.append(c);
+    const cap = document.createElement('figcaption');
+    cap.textContent = `${estilo === 'realista' ? 'A' : 'B'} · ${t.width} px`;
+    fig.append(cap);
+    fila.append(fig);
+  }
+  filas.append(fila);
+}
+window.listo = true;
+</script>
+</body>
+</html>
