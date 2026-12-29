@@ -13,4 +13,15 @@ Queda para después: pasillo de turno, jaulas de clientes, nivel uno y puertas s
 REGLAS: marcar [PROPUESTA] y [SUPUESTO]; anotar cada ronda en el ticket; no escribir en canon/
 sin aprobación. Commits en inglés, sin mencionar a Claude, y sin commit ni push sin mi visto bueno.
 
-PRIMER PASO: dime en pocas líneas qué llevará el plano y hazme tus preguntas.
+ORDEN: 1) borrador del plano; 2) después, la arquitectura del pasillo (formas, materiales y
+ambiente), cuando apruebe el borrador.
+
+PRIMER PASO: recuérdame los pendientes de abajo, dime en pocas líneas qué llevará el borrador
+del plano y hazme tus preguntas.
+
+PENDIENTE DE REGISTRAR CON /juntas (dichas el 2026-12-29, aún sin ID; recuérdamelo al empezar):
+1. Modo frenético opcional (hoy "Doom", falta un nombre más cyberpunk), con sus ejecuciones
+   violentas. El lado tranquilo tiene las suyas, más visuales, para sigilo o noquear.
+2. Minimapa en una esquina inferior: muestra cámaras y objetivos escaneados y parte de su campo
+   de visión. Algunas cámaras se escanean tras vulnerarlas de cerca; algunos soldados, tras derribarlos.
+3. Ejecuciones con los gadgets de hackeo.
