@@ -50,4 +50,7 @@ DUDAS ABIERTAS
 REGLAS DE TRABAJO: marcar [PROPUESTA] y [SUPUESTO]; anotar cada ronda en el ticket; no escribir en canon/ sin aprobación.
 Commits en inglés, sin mencionar a Claude; sin commit ni push sin mi visto bueno.
 
+RECUÉRDAME AL EMPEZAR (pedido del 2026-12-29): seguir con el diseño del capítulo de la central de internet,
+el prólogo completo y un pequeño avance del capítulo 1, episodio 1.
+
 PRIMER PASO: dime en pocas líneas dónde vamos, revisa si hay commit pendiente (git status) y hazme tus preguntas sobre el punto 1.
