@@ -1,0 +1,1 @@
+Junta rápida (2026-12-29): guardar el estilo de cómic que tiene el personaje de 03_arte_conceptual/entregas/NIV-017/guardia_v12/guardia_v12.html para crear texturas de cómic después. Es solo inspiración: no tocar el modelo que tenemos; inspirarnos en la textura de cómic.
