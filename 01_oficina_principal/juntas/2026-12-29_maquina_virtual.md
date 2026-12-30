@@ -1,0 +1,8 @@
+# Junta 2026-12-29: máquina virtual y capítulo uno
+
+"nuevas ideas, trabajar en visuales abstractos con elementos de intenet tanto para transiciones de mundo digital a munod real, como trabajar en el capitulo uno despues del prologo, la primera prueba del protagonista, ambiente totalmente boomer shooter, inspirado en los videojuegos antiguos de boomer shooter con elementos que rompen la cuarta pared como elementos aun no acabados, ver el raytracing en tiempo real, desarmar texturas, paredes a medio terminar que dejan ver su codigo, mapa 2d de como se armaaban los primero raytracing, inspirarse mucho en lso vsfx adjuntados para dar una estetica unica de estar dentro de una maquina virtual o una computadora, pero sin que se sospeche o se deje claro eso https://sketchfab.com/3d-models/anomalistic-form-vii-menger-matrix-sponge-2a0d7bee34be4b42994f0443d9cb0728 https://sketchfab.com/3d-models/matrix-void-abbe6f13ce8f477999fb0501476658bf https://sketchfab.com/3d-models/menger-matrix-ii-use-j-k-keys-47f2425f6a9b4509911d5686fb1227a8 https://sketchfab.com/3d-models/1st-person-pov-looping-tunnel-ride-c244dfe60834499094d5c7bef83555e4 -> viaje entre cables https://sketchfab.com/3d-models/menger-matrix-use-j-k-keys-0157449884f047a9b115af12188f51f0fffffffffffffff solo eso"
+
+## Referencias (leídas el 2026-12-29; las cinco marcan CC BY 4.0)
+- Tycho Magnetic Anomaly: Anomalistic Form VII, Menger Matrix II y Menger Matrix (fractal tipo esponja de Menger).
+- Elin: Matrix Void (escena de código, pocos polígonos).
+- OuterspaceSoftware: 1st person POV looping tunnel ride (para el viaje entre cables).
