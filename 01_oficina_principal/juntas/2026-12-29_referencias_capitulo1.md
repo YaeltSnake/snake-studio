@@ -1,0 +1,3 @@
+# Junta 2026-12-29: referencias del capítulo 1
+
+https://sketchfab.com/3d-models/win95-icons-120c7b5582554bad9762562586ce6e1f  https://sketchfab.com/models/addf6d55bcce4ebda95f74212e188c09/embed?utm_source=website&utm_campaign=blocked_scripts_error   https://sketchfab.com/3d-models/brain-point-cloud-c427ea0aee214141a78eba37bf9b76bb   https://sketchfab.com/3d-models/technotron-3761d1f6f56d4a6499b64e63f64c9c96  https://sketchfab.com/3d-models/mspain-synth-hunters-game-4189cede58fd481187f3265b9b509093 inspiracion cap 1C:\snake-studio\03_arte_conceptual\entregas\NIV-017\guardia_sprites_v1\guardia_sprites_v1.html -> estilo de juego 2.5d a trabajar en capitulo 1, nivel 1
