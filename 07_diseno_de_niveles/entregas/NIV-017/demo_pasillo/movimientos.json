@@ -1,0 +1,4 @@
+{ "_nota":"Que tramo de cada captura se usa. a y b en segundos; mapa = ritmo de salida [[segundo de salida, segundo de la captura], ...] y sirve para tocarla al reves o acelerarla. Fuentes y licencias en LEEME.md",
+ "mira":{"cmu":"77_04","a":0.1,"b":7.2,"liso":{"cabeza":7,"cuello":7}},
+ "anda":{"ual":"Walk_Loop","ciclo":true},
+ "trota":{"cmu":"35_17","a":0.1,"vuelta":[0.55,1.0]} }

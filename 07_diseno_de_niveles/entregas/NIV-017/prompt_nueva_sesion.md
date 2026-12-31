@@ -1,19 +1,19 @@
 Continúa NIV-017 en C:\snake-studio. Responde en español, claro y breve.
 
-LEE: CLAUDE.md, 07_diseno_de_niveles/CLAUDE.md, el ticket NIV-017 (rondas 50 a 65),
-canon/personajes/guardia_turno_dormido.md y 07_diseno_de_niveles/entregas/NIV-017/pasillo_v2/
-(plano.png, vistas.png, arquitectura.md). No releas las rondas viejas salvo que haga falta.
+LEE: CLAUDE.md, 07_diseno_de_niveles/CLAUDE.md, el ticket NIV-017 (rondas 66 a 77),
+canon/personajes/guardia_turno_dormido.md, entregas/NIV-017/demo_pasillo/LEEME.md, entregas/NIV-017/nivel_v5/jugabilidad.md y
+entregas/NIV-017/pasillo_v3_objetivo/objetivo_y_camaras.md. No releas las rondas viejas salvo que haga falta.
 
-DÓNDE VAMOS (2026-12-29)
+DÓNDE VAMOS (2026-12-31)
 - El pasillo es el prólogo de ESTE capítulo (sin número), antes de su nivel 1. No es el prólogo del juego, que es el cuarto.
-- Plano v2 pasado como primer borrador (36 x 3.2 m, desvío en U, 4 guardias, 2 cámaras). Nada en canon.
-- Me gustan las vistas SVG como boceto, con el nicho hundido. Me gusta la arquitectura: medio abandonado pero vigilado, parece una central normal.
-- Ventana: cuarto de guardias casi a oscuras, porque están fuera. Cámaras en las aristas. Pendiente: lámpara propia para el tablero.
-- Las láminas del generador de imágenes salieron demasiado realistas: descartadas.
-- Demo: la trabajo en un chat de Claude Desktop, por pasos 0 a 9 (caja gris primero, guardias al final), fusionando
-  guardia_v9 con el estilo del cuarto. Paquete en Descargas/paquete_fusion_pasillo; prompt en
-  03_arte_conceptual/entregas/NIV-017/prompt_fusion_pasillo.md. Falta empezar el paso 0.
-- El estilo de cómic de guardia_v12 es inspiración de texturas (ART-010), sin tocar el modelo.
+- Demo al día: demo_pasillo/pasillo_paso9.html (cruce abierto y tercera cámara). Son tres guardias: oyen, despiertan, disparan, te buscan, vuelven a dormir,
+  se les derriba, y uno lleva la tarjeta que pide la puerta. Disparar bloquea la puerta 22 s o hasta bajar la palanca.
+- Para revisar al guardia de cerca: demo_pasillo/guardia8_visor.html, un botón por movimiento.
+- El código va por piezas: guardia8.js (comportamiento, números en AJUSTE), guardia8_cuerpo.js (articulaciones),
+  guardia8_caida.js (caídas con física, etapas de la v9), guardia8_pinta.js (dibujo), juego9.js (reglas del pasillo, números en REGLA).
+- El modelo es una copia de soldado_v3 del 2026-12-30 a las 13:10, sin aprobar. Movimientos de CMU y Quaternius, caídas de la v9 (LEEME).
+- Cómo revisar: ejecutar en Chrome sin ventana y sacar capturas, comparando con la v9. No basta leer el código.
+- Las carpetas 03_arte_conceptual/entregas/NIV-017/soldado_v1, v2 y v3 son de otra sesión: no tocarlas. Revisa si ya hay un soldado más nuevo antes del paso 9.
 
 REGLAS DE JUEGO ACORDADAS [PROPUESTA]
 - Apareces a salvo en el nicho central; si te descubren se enteran los cercanos, con disparos todos.
@@ -27,11 +27,20 @@ REGLAS DE JUEGO ACORDADAS [PROPUESTA]
 - Duración: 2 a 3 min en sigilo, 30 a 45 s a lo loco. Sensaciones: alivio, curiosidad y ganas de rejugar.
 
 SIGUE, EN ESTE ORDEN
-1. Seguir puliendo las propuestas del pasillo: estética congruente y mecánicas (NIV-017, NIV-020).
-2. Demo y probar las mecánicas.
-3. Simular la llegada a la sede (ENT-013) y el vigilante al darse cuenta (ENT-014).
-4. Formas de pasar el nivel, de la más sigilosa a la más brutal (NIV-021).
-5. Dónde entran marañas, latiguillos y troncales, y la boss fight (NIV-019, NIV-022).
+1. Veredicto de Joshua al paso 9 y decidir: empezar en el extremo izquierdo y clonar la tarjeta (ronda 77).
+2. Cámaras que se vulneran con límites (ronda 75).
+3. Guardias: cubrirse, rondas al azar en su zona, buscar más tiempo, esconderse con poca vida y pedir ayuda por radio.
+4. Refuerzos hasta 8 en total, que uno revise el tablero en el apagón, brutalidad con opción de volver al modo normal,
+   cuarto de atrás y manos del jugador en primera persona.
+5. Detalles del borrador que faltan en el mapa (losa suelta, objetos para tirar, rejilla del desvío, retrato,
+   pantalla de horas, sonido ambiente, atajo por ducto).
+6. Después: llegada a la sede (ENT-013), formas de pasar (NIV-021), marañas y boss (NIV-019, NIV-022).
+
+DECIDIDO EL 2026-12-30 [PROPUESTA]
+- Cámaras clásicas (una o dos, se decide al tener todo). Si te notan, despiertan los guardias cercanos.
+- 3 guardias de ronda; refuerzos solo con disparos, 8 en total. La tarjeta se puede tomar de un guardia caído.
+- La marca roja del piso es una opción que el jugador prende o apaga.
+- Sin decidir: el guardia aprobado lleva linterna y pistola y abrigo grafito; este lleva subfusil y azul marino.
 Faltan más ideas mías: regístralas con /juntas y, si algo no queda claro, lo pulimos.
 
 IDEAS NUEVAS SIN TRABAJAR: ART-010, JUE-036 (modo frenético), JUE-037 y ENT-012 (minimapa), JUE-038 (ejecuciones con gadgets),
@@ -53,4 +62,5 @@ Commits en inglés, sin mencionar a Claude; sin commit ni push sin mi visto buen
 RECUÉRDAME AL EMPEZAR (pedido del 2026-12-29): seguir con el diseño del capítulo de la central de internet,
 el prólogo completo y un pequeño avance del capítulo 1, episodio 1.
 
-PRIMER PASO: dime en pocas líneas dónde vamos, revisa si hay commit pendiente (git status) y hazme tus preguntas sobre el punto 1.
+PRIMER PASO: dime en pocas líneas dónde vamos, revisa si hay commit pendiente (git status), pregúntame cómo veo el paso 9
+y empieza lo que siga.
