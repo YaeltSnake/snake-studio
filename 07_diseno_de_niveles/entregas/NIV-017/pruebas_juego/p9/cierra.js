@@ -1,0 +1,1 @@
+(async()=>{ for(const P of [9445,9446,9447,9448]){ const L=await (await fetch('http://127.0.0.1:'+P+'/json')).json(); for(const t of L) if(/paso/.test(t.url)) await fetch('http://127.0.0.1:'+P+'/json/close/'+t.id); } })()

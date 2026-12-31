@@ -1,0 +1,6 @@
+const {abre}=require('../h/cdp'), J8=require('../h/juego.js'); const N=process.argv[2]||'9', URL=J8.URL.replace('paso8','paso'+N); module.exports={URL};
+(async()=>{ const p=await abre(URL,{w:800,h:460}); await p.espera('document.readyState==="complete"&&!!window.GUARD&&typeof hornea==="function"',90000); await p.ev('(async()=>{ while(HECHO<FU.length) hornea(40); for(let i=0;i<100&&!GUARD.TEX.every(t=>t.gl);i++) await new Promise(r=>setTimeout(r,100)); $("ju").disabled=false; ant=performance.now(); return HECHO; })()'); await p.ev(J8.PRE); await p.ev(`listo(3); $('h').style.display=$('pl').style.display='none'; 1`);
+console.log(JSON.stringify(await p.ev('({v:V.length/20,ls:NLS,lm:NLM,fu:FU.length,so:NSO})')),p.errs,p.logs.slice(0,6));
+const Q={a:[21.6,1.0,.75],b:[28.6,.8,-.75],c:[21.6,6.3,1.9],d:[29.8,8.6,-2.4],e:[25.2,8.6,3.14],f:[18,1.6,1.57],g:[30.6,3.6,-.1],h:[24.4,5.2,1.57],i:[28.7,6.3,-2.2],j:[30.2,7.2,1.57],k:[6,8.3,-1.1],l:[33,1.6,-1.2]};
+for(const [n,[x,z,y]] of Object.entries(Q)){ if(process.argv[3]&&!process.argv[3].includes(n)) continue; await p.ev(`nace(${x},${z},${y}); GUARD.TODOS.forEach(g=>{}); av(.05); 1`); await p.shot(`p9/${process.argv[4]||'v'+N}_${n}.jpg`); }
+await p.cierra(); })();

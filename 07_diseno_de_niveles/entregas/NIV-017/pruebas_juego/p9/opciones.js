@@ -1,0 +1,13 @@
+const REPO=require('path').resolve(__dirname,'../../../../..').replace(/\\/g,'/'), AQUI=require('path').resolve(__dirname,'..').replace(/\\/g,'/');
+// sin navegador: cuantas salidas distintas tienes en cada punto cuando un guardia te mira. usa los mapas de nivel_v5
+const {pasillo,fusion}=require(REPO+'/07_diseno_de_niveles/entregas/NIV-017/nivel_v5/mapas.js'); const P=.25;
+function mide(m){ const c=m.caja,NX=Math.round((c[2]-c[0])/P),NZ=Math.round((c[3]-c[1])/P),X=a=>c[0]+(a+.5)*P,Z=b=>c[1]+(b+.5)*P,k=(a,b)=>b*NX+a; const h=(x,z)=>m.H(x,z); const lib=new Uint8Array(NX*NZ); for(let b=0;b<NZ;b++)for(let a=0;a<NX;a++){ let ok=1; for(const [i,j] of [[0,0],[.22,0],[-.22,0],[0,.22],[0,-.22]]) if(h(X(a)+i,Z(b)+j)>0) ok=0; lib[k(a,b)]=ok; }
+ const nicho=(x,z)=>m.nicho.some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]); const ve=(x0,z0,x1,z1)=>{ const n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.1); for(let i=1;i<n;i++){ const t=i/n; if(h(x0+(x1-x0)*t,z0+(z1-z0)*t)>1.62+(.8-1.62)*t) return false; } return true; };
+ const L=[]; for(let b=0;b<NZ;b++)for(let a=0;a<NX;a++) if(lib[k(a,b)]&&!nicho(X(a),Z(b))) L.push([a,b]); let sem=7; const az=()=>{ sem=(sem*16807)%2147483647; return sem/2147483647; }; const R=[]; let v=0;
+ while(R.length<260&&v++<20000){ const [a,b]=L[az()*L.length|0],[g,e]=L[az()*L.length|0]; const d=Math.hypot(X(a)-X(g),Z(b)-Z(e)); if(d<4||d>11||!ve(X(g),Z(e),X(a),Z(b))) continue;
+  // hasta donde llegas en 6 m sin acercarte a menos de 1.5 m del guardia
+  const D=new Float32Array(NX*NZ).fill(99); D[k(a,b)]=0; const Q=[[a,b]]; for(let i=0;i<Q.length;i++){ const [x,z]=Q[i],q=D[k(x,z)]; if(q>=6) continue; for(const [u,w] of [[1,0],[-1,0],[0,1],[0,-1]]){ const A=x+u,B=z+w; if(A<0||B<0||A>=NX||B>=NZ||!lib[k(A,B)]||D[k(A,B)]<99||Math.hypot(X(A)-X(g),Z(B)-Z(e))<1.5) continue; D[k(A,B)]=q+P; Q.push([A,B]); } }
+  const oc=new Set(Q.filter(([x,z])=>!ve(X(g),Z(e),X(x),Z(z))).map(([x,z])=>k(x,z))); // grupos separados de escondite, minimo 0.5 m2
+  let gr=0,cer=99; const vis=new Set(); for(const s of oc){ if(vis.has(s)) continue; const C=[s]; vis.add(s); for(let i=0;i<C.length;i++) for(const u of [1,-1,NX,-NX]) if(oc.has(C[i]+u)&&!vis.has(C[i]+u)){ vis.add(C[i]+u); C.push(C[i]+u); } if(C.length*P*P>=.5){ gr++; cer=Math.min(cer,...C.map(q=>D[q])); } } R.push([gr,cer,X(a),Z(b)]); }
+ const p=f=>Math.round(R.filter(f).length/R.length*100)+' %', s=R.map(r=>r[0]).sort((a,b)=>a-b); return {casos:R.length,'sin salida':p(r=>r[0]===0),'una':p(r=>r[0]===1),'dos':p(r=>r[0]===2),'tres o mas':p(r=>r[0]>=3),mediana:s[s.length>>1]}; }
+console.log('pasillo',JSON.stringify(mide(pasillo))); console.log('fusion ',JSON.stringify(mide(fusion)));
